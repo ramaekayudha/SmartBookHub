@@ -1,0 +1,176 @@
+Option Strict On
+Option Explicit On
+Option Infer On
+
+Imports System
+Imports System.Drawing
+Imports System.Windows.Forms
+Imports SmartBookHub.Enums
+Imports SmartBookHub.Helpers
+Imports SmartBookHub.Models
+
+Partial Public Class FrmMain
+
+    ''' <summary>Status inisialisasi database yang dioper dari Program.</summary>
+    Public Property DatabaseReady As Boolean = True
+
+    ''' <summary>True bila pengguna memilih keluar (bukan menutup aplikasi).</summary>
+    Public Property LogoutRequested As Boolean = False
+
+    Public Sub New()
+        InitializeComponent()
+        AddHandler Me.Load, AddressOf FrmMain_Load
+    End Sub
+
+    Private Sub FrmMain_Load(sender As Object, e As EventArgs)
+        ApplySessionInfo()
+        ConfigureNavigationByRole()
+        UpdateStatusBar()
+        ShowInitialModule()
+    End Sub
+
+    Private Function RoleDisplayName() As String
+        If SessionContext.HasRole(UserRole.Administrator) Then
+            Return "Administrator"
+        End If
+        If SessionContext.HasRole(UserRole.[Operator]) Then
+            Return "Kasir / Operator"
+        End If
+        Return "-"
+    End Function
+
+    Private Sub ApplySessionInfo()
+        Dim user As UserModel = SessionContext.CurrentUser
+        If user Is Nothing Then
+            Return
+        End If
+        Dim display As String = user.Username & "  -  " & RoleDisplayName()
+        Me.lblUserInfo.Text = display
+        Me.lblSidebarUser.Text = display
+    End Sub
+
+    Private Sub ConfigureNavigationByRole()
+        Dim isAdmin As Boolean = SessionContext.HasRole(UserRole.Administrator)
+        Me.btnNavDashboard.Visible = isAdmin
+        Me.btnNavBuku.Visible = isAdmin
+        Me.btnNavEbook.Visible = isAdmin
+        Me.btnNavKategori.Visible = isAdmin
+        Me.btnNavPelanggan.Visible = isAdmin
+        Me.btnNavTransaksi.Visible = True
+        Me.btnNavRiwayat.Visible = True
+        Me.btnNavLaporan.Visible = isAdmin
+        Me.btnNavPengaturan.Visible = isAdmin
+    End Sub
+
+    Private Sub UpdateStatusBar()
+        Me.lblStatusRole.Text = "Peran: " & RoleDisplayName()
+        If Me.DatabaseReady Then
+            Me.lblStatusDb.Text = "Database: terhubung"
+            Me.lblStatusDb.ForeColor = UiTheme.Success
+        Else
+            Me.lblStatusDb.Text = "Database: tidak terhubung"
+            Me.lblStatusDb.ForeColor = UiTheme.Danger
+        End If
+    End Sub
+
+    Private Sub ShowInitialModule()
+        If SessionContext.HasRole(UserRole.Administrator) Then
+            ShowModule("dashboard", "Dashboard", Me.btnNavDashboard)
+        Else
+            ShowModule("transaksi", "Transaksi Penjualan", Me.btnNavTransaksi)
+        End If
+    End Sub
+
+    Private Sub ShowModule(key As String, title As String, source As Button)
+        Me.lblPageTitle.Text = title
+        SetActiveButton(source)
+
+        For i As Integer = Me.pnlContent.Controls.Count - 1 To 0 Step -1
+            Me.pnlContent.Controls(i).Dispose()
+        Next
+
+        If key = "dashboard" Then
+            Dim dashboard As New CtlDashboard()
+            dashboard.Dock = DockStyle.Fill
+            Me.pnlContent.Controls.Add(dashboard)
+        Else
+            Me.pnlContent.Controls.Add(CreatePlaceholder(title))
+        End If
+    End Sub
+
+    ''' <summary>Halaman placeholder yang jujur untuk modul milestone berikutnya.</summary>
+    Private Function CreatePlaceholder(title As String) As Control
+        Dim panel As New Panel()
+        panel.BackColor = UiTheme.Surface
+        panel.Dock = DockStyle.Fill
+
+        Dim message As New Label()
+        message.Dock = DockStyle.Fill
+        message.Font = UiTheme.FontBody
+        message.ForeColor = UiTheme.SecondaryText
+        message.Text = "Modul '" & title & "' akan tersedia pada milestone berikutnya."
+        message.TextAlign = ContentAlignment.MiddleCenter
+
+        panel.Controls.Add(message)
+        Return panel
+    End Function
+
+    Private Sub SetActiveButton(active As Button)
+        Dim buttons As Button() = New Button() {Me.btnNavDashboard, Me.btnNavBuku, Me.btnNavEbook, Me.btnNavKategori, Me.btnNavPelanggan, Me.btnNavTransaksi, Me.btnNavRiwayat, Me.btnNavLaporan, Me.btnNavPengaturan}
+        For Each button As Button In buttons
+            If button IsNot Nothing Then
+                If button Is active Then
+                    button.BackColor = UiTheme.PrimaryAccent
+                Else
+                    button.BackColor = UiTheme.Sidebar
+                End If
+            End If
+        Next
+    End Sub
+
+    Private Sub btnNavDashboard_Click(sender As Object, e As EventArgs) Handles btnNavDashboard.Click
+        ShowModule("dashboard", "Dashboard", Me.btnNavDashboard)
+    End Sub
+
+    Private Sub btnNavBuku_Click(sender As Object, e As EventArgs) Handles btnNavBuku.Click
+        ShowModule("buku", "Data Buku", Me.btnNavBuku)
+    End Sub
+
+    Private Sub btnNavEbook_Click(sender As Object, e As EventArgs) Handles btnNavEbook.Click
+        ShowModule("ebook", "Data Ebook", Me.btnNavEbook)
+    End Sub
+
+    Private Sub btnNavKategori_Click(sender As Object, e As EventArgs) Handles btnNavKategori.Click
+        ShowModule("kategori", "Data Kategori", Me.btnNavKategori)
+    End Sub
+
+    Private Sub btnNavPelanggan_Click(sender As Object, e As EventArgs) Handles btnNavPelanggan.Click
+        ShowModule("pelanggan", "Data Pelanggan", Me.btnNavPelanggan)
+    End Sub
+
+    Private Sub btnNavTransaksi_Click(sender As Object, e As EventArgs) Handles btnNavTransaksi.Click
+        ShowModule("transaksi", "Transaksi Penjualan", Me.btnNavTransaksi)
+    End Sub
+
+    Private Sub btnNavRiwayat_Click(sender As Object, e As EventArgs) Handles btnNavRiwayat.Click
+        ShowModule("riwayat", "Riwayat Transaksi", Me.btnNavRiwayat)
+    End Sub
+
+    Private Sub btnNavLaporan_Click(sender As Object, e As EventArgs) Handles btnNavLaporan.Click
+        ShowModule("laporan", "Laporan Penjualan", Me.btnNavLaporan)
+    End Sub
+
+    Private Sub btnNavPengaturan_Click(sender As Object, e As EventArgs) Handles btnNavPengaturan.Click
+        ShowModule("pengaturan", "Pengaturan", Me.btnNavPengaturan)
+    End Sub
+
+    Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click
+        Dim answer As DialogResult = MessageBox.Show("Keluar dari akun ini?", "Konfirmasi", _
+                                                     MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+        If answer = DialogResult.Yes Then
+            Me.LogoutRequested = True
+            Me.Close()
+        End If
+    End Sub
+
+End Class

@@ -1,0 +1,26 @@
+Option Strict On
+Option Explicit On
+Option Infer On
+
+Imports System
+Imports SmartBookHub.Models
+Imports SmartBookHub.Repositories
+
+Namespace Services
+
+    ''' <summary>Service ringkasan dashboard.</summary>
+    Public Class DashboardService
+
+        Private ReadOnly _repository As DashboardRepository
+
+        Public Sub New()
+            _repository = New DashboardRepository()
+        End Sub
+
+        Public Function GetStats() As DashboardStats
+            Return _repository.GetStats()
+        End Function
+
+    End Class
+
+End Namespace

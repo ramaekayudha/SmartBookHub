@@ -1,0 +1,33 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Bb]in/
+[Oo]bj/
+*.pdb
+*.cache
+
+# Logs
+*.log
+
+# Local database
+*.mdf
+*.ldf
+*.ndf
+*.bak
+
+# Test output
+TestResults/
+
+# Backup
+Backup/
+
+# docs
+Prompt.md
+SRS.md
+SKILL.md
+docs/
