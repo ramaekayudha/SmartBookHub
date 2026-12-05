@@ -1,33 +1,159 @@
-# Visual Studio
+# ============================================================
+# SMARTBOOK HUB - LOCAL / PRIVATE ARTIFACTS
+# Keep source code and project files trackable.
+# Do not commit local documentation, test harnesses, test output,
+# logs, runtime data, database files, or machine-specific secrets.
+# ============================================================
+
+# Visual Studio / MSBuild
 .vs/
+[Bb]in/
+[Oo]bj/
 *.suo
 *.user
 *.userosscache
 *.sln.docstates
-
-# Build output
-[Bb]in/
-[Oo]bj/
 *.pdb
 *.cache
+*.ilk
+*.exp
+*.recipe
+*.tlog/
+*.lastbuildstate
 
-# Logs
+# Other IDE / editor machine state
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ------------------------------------------------------------
+# Documentation files - intentionally not published to GitHub
+# Covers Markdown, plain-text notes, office documents, PDFs,
+# exported tables, and common document formats at any folder level.
+# ------------------------------------------------------------
+[Dd]ocs/
+[Dd]ocumentation/
+[Ww]ord/
+[Ww]riting/
+
+*.md
+*.markdown
+*.mdown
+*.mkd
+*.mdx
+*.txt
+*.rtf
+*.pdf
+*.doc
+*.docx
+*.odt
+*.ott
+*.ppt
+*.pptx
+*.odp
+*.xls
+*.xlsx
+*.ods
+*.csv
+*.tsv
+*.tex
+*.bib
+*.ipynb
+*.epub
+*.mobi
+*.xps
+*.msg
+*.eml
+*.one
+
+# ------------------------------------------------------------
+# Tests - local/private test code and test projects
+# This intentionally excludes tests from the public repository.
+# ------------------------------------------------------------
+[Tt]est/
+[Tt]ests/
+[Uu]nit[Tt]ests/
+[Ii]ntegration[Tt]ests/
+[Ff]unctional[Tt]ests/
+[Aa]cceptance[Tt]ests/
+__tests__/
+TestResults/
+test-results/
+test-output/
+coverage/
+.nyc_output/
+playwright-report/
+
+# Conventional standalone test files (when not inside a test folder)
+*.test.*
+*.spec.*
+*.Tests.*
+*.Test.*
+*Tests.*
+*Test.*
+*Specs.*
+*Spec.*
+
+# ------------------------------------------------------------
+# Logs, traces, crash dumps, and diagnostic output
+# ------------------------------------------------------------
+[Ll]og/
+[Ll]ogs/
 *.log
+*.log.*
+*.trace
+*.dmp
+*.dump
+*.etl
+*.stackdump
 
-# Local database
+# ------------------------------------------------------------
+# Local databases and database backups
+# Keep SQL source scripts (.sql) trackable.
+# ------------------------------------------------------------
 *.mdf
 *.ldf
 *.ndf
 *.bak
+*.db
+*.db3
+*.sqlite
+*.sqlite3
+*.sdf
 
-# Test output
-TestResults/
-
-# Backup
+# ------------------------------------------------------------
+# Runtime uploads, generated reports, and local backups
+# ------------------------------------------------------------
 Backup/
+Backups/
+Images/Covers/
+Documents/Ebooks/
+Reports/
 
-# docs
-Prompt.md
-SRS.md
-SKILL.md
-docs/
+# ------------------------------------------------------------
+# Temporary files and backups
+# ------------------------------------------------------------
+*.tmp
+*.temp
+*.old
+*.orig
+*.backup
+
+# ------------------------------------------------------------
+# Local secrets / signing material
+# Do not commit private keys, certificates, or local env files.
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+*.secrets
+*.user.config
+
+# Keep this file itself and Visual Studio project/solution resources
+# trackable: *.sln, *.vbproj, *.vb, *.Designer.vb, *.resx, *.config.

@@ -30,6 +30,7 @@ Partial Public Class FrmLogin
     End Sub
 
     Private Sub FrmLogin_Load(sender As Object, e As EventArgs)
+        SessionContext.Clear()
         RecenterCard(Me, EventArgs.Empty)
         InitializeLoginState()
     End Sub
@@ -98,7 +99,7 @@ Partial Public Class FrmLogin
                 Return
             End If
 
-            SessionContext.CurrentUser = user
+            SessionContext.SetUser(user)
             Me.DialogResult = DialogResult.OK
             Me.Close()
         Catch ex As Exception

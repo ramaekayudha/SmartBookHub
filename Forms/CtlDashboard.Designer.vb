@@ -41,6 +41,8 @@ Partial Public Class CtlDashboard
         Me.pnlHeader.Dock = DockStyle.Top
         Me.pnlHeader.Name = "pnlHeader"
         Me.pnlHeader.Size = New Size(900, 48)
+        Me.pnlHeader.Controls.Add(Me.lblHeading)
+        Me.pnlHeader.Controls.Add(Me.btnRefresh)
         '
         ' lblHeading
         '

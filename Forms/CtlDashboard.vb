@@ -83,19 +83,32 @@ Partial Public Class CtlDashboard
             _valueLabels("transactions").Text = stats.TotalTransactions.ToString()
             _valueLabels("revenue").Text = Formatter.Rupiah(stats.MonthlyRevenue)
 
-            If stats.TotalTransactions = 0 Then
+            Dim hasAnyData As Boolean = stats.TotalBooks > 0 OrElse stats.TotalEbooks > 0 OrElse _
+                                        stats.TotalCategories > 0 OrElse stats.TotalCustomers > 0 OrElse _
+                                        stats.TotalTransactions > 0
+            If Not hasAnyData Then
+                Me.lblInfo.Text = "Belum ada data. Ringkasan akan terisi setelah data master dan transaksi tersedia."
+            ElseIf stats.TotalTransactions = 0 Then
                 Me.lblInfo.Text = "Belum ada transaksi tercatat. Angka akan terisi setelah ada data."
             Else
                 Me.lblInfo.Text = "Angka ringkasan dihitung langsung dari database."
             End If
             Me.lblInfo.ForeColor = UiTheme.SecondaryText
+        Catch ex As UnauthorizedAccessException
+            Me.lblInfo.ForeColor = UiTheme.Danger
+            Me.lblInfo.Text = "Anda tidak memiliki akses ke dashboard."
+            SetUnavailableValues()
         Catch ex As Exception
             Me.lblInfo.ForeColor = UiTheme.Danger
             Me.lblInfo.Text = "Gagal memuat data dashboard. Periksa koneksi database."
-            For Each key As String In _valueLabels.Keys
-                _valueLabels(key).Text = "-"
-            Next
+            SetUnavailableValues()
         End Try
+    End Sub
+
+    Private Sub SetUnavailableValues()
+        For Each key As String In _valueLabels.Keys
+            _valueLabels(key).Text = "-"
+        Next
     End Sub
 
 End Class

@@ -4,6 +4,7 @@ Option Infer On
 
 Imports System
 Imports System.Collections.Generic
+Imports System.Data
 Imports System.Data.SqlClient
 
 Namespace Data
@@ -20,13 +21,15 @@ Namespace Data
 
         Public Shared Sub EnsureDatabase()
             Using connection As SqlConnection = Database.OpenMasterConnection()
+                Dim databaseName As String = AppConfig.DatabaseName
                 Using command As New SqlCommand()
                     command.Connection = connection
                     command.CommandText = _
-                        "IF DB_ID(N'" & AppConfig.DatabaseName & "') IS NULL " & _
+                        "IF DB_ID(@DatabaseName) IS NULL " & _
                         "BEGIN " & _
-                        "    CREATE DATABASE [" & AppConfig.DatabaseName & "]; " & _
+                        "    CREATE DATABASE [" & databaseName & "]; " & _
                         "END"
+                    command.Parameters.Add("@DatabaseName", SqlDbType.NVarChar, 128).Value = databaseName
                     command.ExecuteNonQuery()
                 End Using
             End Using

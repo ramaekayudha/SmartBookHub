@@ -27,6 +27,8 @@ Module Program
         End Try
 
         Do
+            SessionContext.Clear()
+
             Using login As New FrmLogin()
                 login.DatabaseReady = databaseReady
                 If login.ShowDialog() <> DialogResult.OK Then
@@ -34,15 +36,21 @@ Module Program
                 End If
             End Using
 
-            Using mainForm As New FrmMain()
-                mainForm.DatabaseReady = databaseReady
-                mainForm.ShowDialog()
-                If Not mainForm.LogoutRequested Then
-                    Exit Do
-                End If
-            End Using
+            If Not SessionContext.IsAuthenticated Then
+                Exit Do
+            End If
 
-            SessionContext.Clear()
+            Try
+                Using mainForm As New FrmMain()
+                    mainForm.DatabaseReady = databaseReady
+                    mainForm.ShowDialog()
+                    If Not mainForm.LogoutRequested Then
+                        Exit Do
+                    End If
+                End Using
+            Finally
+                SessionContext.Clear()
+            End Try
         Loop
     End Sub
 

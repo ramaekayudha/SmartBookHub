@@ -20,6 +20,11 @@ Partial Public Class FrmMain
     Public Sub New()
         InitializeComponent()
         AddHandler Me.Load, AddressOf FrmMain_Load
+        AddHandler Me.FormClosed, AddressOf FrmMain_FormClosed
+    End Sub
+
+    Private Sub FrmMain_FormClosed(sender As Object, e As FormClosedEventArgs)
+        SessionContext.Clear()
     End Sub
 
     Private Sub FrmMain_Load(sender As Object, e As EventArgs)
@@ -82,12 +87,14 @@ Partial Public Class FrmMain
     End Sub
 
     Private Sub ShowModule(key As String, title As String, source As Button)
+        If Not ModuleAccess.CanAccess(SessionContext.CurrentUser, key) Then
+            ShowAccessDenied()
+            Return
+        End If
+
         Me.lblPageTitle.Text = title
         SetActiveButton(source)
-
-        For i As Integer = Me.pnlContent.Controls.Count - 1 To 0 Step -1
-            Me.pnlContent.Controls(i).Dispose()
-        Next
+        ClearContent()
 
         If key = "dashboard" Then
             Dim dashboard As New CtlDashboard()
@@ -96,6 +103,31 @@ Partial Public Class FrmMain
         Else
             Me.pnlContent.Controls.Add(CreatePlaceholder(title))
         End If
+    End Sub
+
+    Private Sub ClearContent()
+        For i As Integer = Me.pnlContent.Controls.Count - 1 To 0 Step -1
+            Me.pnlContent.Controls(i).Dispose()
+        Next
+    End Sub
+
+    ''' <summary>Penolakan aman bila modul tidak diizinkan untuk role aktif.</summary>
+    Private Sub ShowAccessDenied()
+        Me.lblPageTitle.Text = "Akses Ditolak"
+        SetActiveButton(Nothing)
+        ClearContent()
+
+        Dim panel As New Panel()
+        panel.BackColor = UiTheme.Surface
+        panel.Dock = DockStyle.Fill
+        Dim message As New Label()
+        message.Dock = DockStyle.Fill
+        message.Font = UiTheme.FontBody
+        message.ForeColor = UiTheme.Danger
+        message.Text = "Anda tidak memiliki akses ke modul ini."
+        message.TextAlign = ContentAlignment.MiddleCenter
+        panel.Controls.Add(message)
+        Me.pnlContent.Controls.Add(panel)
     End Sub
 
     ''' <summary>Halaman placeholder yang jujur untuk modul milestone berikutnya.</summary>

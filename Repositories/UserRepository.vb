@@ -52,6 +52,42 @@ Namespace Repositories
             Return Database.ExecuteScalarAsInt(sql, pUsername, pPassword, pRole)
         End Function
 
+        ''' <summary>
+        ''' Membuat user pertama secara atomik: mengunci tabel Users dalam transaksi,
+        ''' memvalidasi ulang jumlah user, lalu insert. Mengembalikan -1 bila sudah
+        ''' ada user. Unique index Username tetap menjadi pengaman terakhir.
+        ''' </summary>
+        Public Function CreateInitialAdministratorIfNone(username As String, passwordHash As String, role As UserRole) As Integer
+            Using connection As SqlConnection = Database.OpenConnection()
+                Using transaction As SqlTransaction = connection.BeginTransaction(IsolationLevel.Serializable)
+                    Dim existingUsers As Integer
+                    Using checkCommand As New SqlCommand("SELECT COUNT(1) FROM dbo.Users WITH (TABLOCKX, HOLDLOCK)", connection, transaction)
+                        existingUsers = Convert.ToInt32(checkCommand.ExecuteScalar())
+                    End Using
+
+                    If existingUsers > 0 Then
+                        transaction.Rollback()
+                        Return -1
+                    End If
+
+                    Const insertSql As String = _
+                        "INSERT INTO dbo.Users (Username, Password, Role) VALUES (@Username, @Password, @Role); " & _
+                        "SELECT CAST(SCOPE_IDENTITY() AS INT);"
+
+                    Dim newId As Integer
+                    Using insertCommand As New SqlCommand(insertSql, connection, transaction)
+                        insertCommand.Parameters.Add("@Username", SqlDbType.NVarChar, 50).Value = username
+                        insertCommand.Parameters.Add("@Password", SqlDbType.NVarChar, 400).Value = passwordHash
+                        insertCommand.Parameters.Add("@Role", SqlDbType.NVarChar, 20).Value = EnumMap.RoleToDb(role)
+                        newId = Convert.ToInt32(insertCommand.ExecuteScalar())
+                    End Using
+
+                    transaction.Commit()
+                    Return newId
+                End Using
+            End Using
+        End Function
+
     End Class
 
 End Namespace

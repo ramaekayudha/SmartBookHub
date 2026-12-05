@@ -24,7 +24,8 @@ Namespace Repositories
                 " (SELECT COUNT(1) FROM dbo.Customers) AS TotalCustomers, " & _
                 " (SELECT COUNT(1) FROM dbo.Transactions) AS TotalTransactions, " & _
                 " (SELECT ISNULL(SUM(TotalAmount), 0) FROM dbo.Transactions " & _
-                "    WHERE TransactionDate >= DATEFROMPARTS(YEAR(SYSDATETIME()), MONTH(SYSDATETIME()), 1)) AS MonthlyRevenue"
+                "    WHERE TransactionDate >= DATEFROMPARTS(YEAR(SYSDATETIME()), MONTH(SYSDATETIME()), 1) " & _
+                "      AND TransactionDate < DATEADD(MONTH, 1, DATEFROMPARTS(YEAR(SYSDATETIME()), MONTH(SYSDATETIME()), 1))) AS MonthlyRevenue"
 
             Dim table As DataTable = Database.ExecuteDataTable(sql)
             Dim stats As New DashboardStats()
