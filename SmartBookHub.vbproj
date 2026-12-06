@@ -76,6 +76,7 @@
     <Compile Include="Models\TransactionModel.vb" />
     <Compile Include="Models\CartItemModel.vb" />
     <Compile Include="Models\CartTotalsModel.vb" />
+    <Compile Include="Models\TransactionHistoryModel.vb" />
     <Compile Include="Models\DashboardStats.vb" />
     <Compile Include="Data\AppConfig.vb" />
     <Compile Include="Data\Database.vb" />
@@ -87,6 +88,7 @@
     <Compile Include="Repositories\BookRepository.vb" />
     <Compile Include="Repositories\CustomerRepository.vb" />
     <Compile Include="Repositories\TransactionRepository.vb" />
+    <Compile Include="Repositories\TransactionHistoryRepository.vb" />
     <Compile Include="Repositories\EbookRepository.vb" />
     <Compile Include="Repositories\CoverReferenceRepository.vb" />
     <Compile Include="Services\AuthService.vb" />
@@ -95,6 +97,7 @@
     <Compile Include="Services\BookService.vb" />
     <Compile Include="Services\CustomerService.vb" />
     <Compile Include="Services\TransactionService.vb" />
+    <Compile Include="Services\TransactionHistoryService.vb" />
     <Compile Include="Services\EbookService.vb" />
     <Compile Include="Storage\CoverStorageService.vb" />
     <Compile Include="Storage\EbookStorageService.vb" />
@@ -170,6 +173,12 @@
     </Compile>
     <Compile Include="Forms\CtlTransactions.Designer.vb">
       <DependentUpon>CtlTransactions.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CtlHistory.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\CtlHistory.Designer.vb">
+      <DependentUpon>CtlHistory.vb</DependentUpon>
     </Compile>
     <Compile Include="Forms\CtlEbooks.vb">
       <SubType>UserControl</SubType>

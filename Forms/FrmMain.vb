@@ -124,6 +124,10 @@ Partial Public Class FrmMain
             Dim transactions As New CtlTransactions()
             transactions.Dock = DockStyle.Fill
             Me.pnlContent.Controls.Add(transactions)
+        ElseIf key = "riwayat" Then
+            Dim history As New CtlHistory()
+            history.Dock = DockStyle.Fill
+            Me.pnlContent.Controls.Add(history)
         Else
             Me.pnlContent.Controls.Add(CreatePlaceholder(title))
         End If
@@ -143,6 +147,8 @@ Partial Public Class FrmMain
                 Return "Kelola data pelanggan: nama, nomor telepon, email, dan alamat."
             Case "transaksi"
                 Return "Susun keranjang dari buku dan ebook, hitung total, lalu catat metode pembayaran."
+            Case "riwayat"
+                Return "Telusuri transaksi tersimpan beserta pelanggan, metode pembayaran, dan rincian item."
             Case Else
                 Return "Modul ini akan tersedia pada milestone berikutnya."
         End Select
