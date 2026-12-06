@@ -100,6 +100,14 @@ Partial Public Class FrmMain
             Dim dashboard As New CtlDashboard()
             dashboard.Dock = DockStyle.Fill
             Me.pnlContent.Controls.Add(dashboard)
+        ElseIf key = "kategori" Then
+            Dim categories As New CtlCategories()
+            categories.Dock = DockStyle.Fill
+            Me.pnlContent.Controls.Add(categories)
+        ElseIf key = "buku" Then
+            Dim books As New CtlBooks()
+            books.Dock = DockStyle.Fill
+            Me.pnlContent.Controls.Add(books)
         Else
             Me.pnlContent.Controls.Add(CreatePlaceholder(title))
         End If

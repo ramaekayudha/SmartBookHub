@@ -15,6 +15,8 @@ Namespace Models
         Public Property Author As String
         Public Property ISBN As String
         Public Property CategoryID As Integer?
+        ''' <summary>Nama kategori hasil join, hanya untuk tampilan.</summary>
+        Public Property CategoryName As String
         Public Property Price As Decimal
         Public Property Stock As Integer
         Public Property CoverPath As String

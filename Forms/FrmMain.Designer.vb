@@ -47,8 +47,8 @@ Partial Public Class FrmMain
         Dim button As New Button()
         button.Name = controlName
         button.Text = text
-        button.Size = New Size(210, 42)
-        button.Margin = New Padding(0, 0, 0, 6)
+        button.Size = New Size(210, 38)
+        button.Margin = New Padding(0, 0, 0, 4)
         button.FlatStyle = FlatStyle.Flat
         button.FlatAppearance.BorderSize = 0
         button.FlatAppearance.MouseOverBackColor = UiTheme.SidebarHover
@@ -131,7 +131,7 @@ Partial Public Class FrmMain
         '
         ' flpNav
         '
-        Me.flpNav.AutoScroll = False
+        Me.flpNav.AutoScroll = True
         Me.flpNav.BackColor = UiTheme.Sidebar
         Me.flpNav.Dock = DockStyle.Fill
         Me.flpNav.FlowDirection = FlowDirection.TopDown
