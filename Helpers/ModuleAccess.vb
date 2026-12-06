@@ -23,7 +23,8 @@ Namespace Helpers
             End If
 
             Select Case moduleKey
-                Case "dashboard", "buku", "ebook", "kategori", "pelanggan", "laporan", "pengaturan"
+                Case "dashboard", "buku", "ebook", "kategori", "pelanggan", "laporan",
+                     "pengaturan", "manajemen-pengguna"
                     Return role = UserRole.Administrator
                 Case "transaksi", "riwayat"
                     Return role = UserRole.Administrator OrElse role = UserRole.[Operator]

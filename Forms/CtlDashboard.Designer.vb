@@ -83,7 +83,7 @@ Partial Public Class CtlDashboard
         '
         ' CtlDashboard
         '
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.BackColor = UiTheme.AppBackground
         Me.Controls.Add(Me.lblInfo)
         Me.Controls.Add(Me.flpCards)

@@ -561,7 +561,7 @@ Partial Public Class CtlTransactions
         '
         ' CtlTransactions
         '
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.BackColor = UiTheme.AppBackground
         Me.Controls.Add(Me.lblCartState)
         Me.Controls.Add(Me.dgvCart)

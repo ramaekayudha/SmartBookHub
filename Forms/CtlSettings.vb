@@ -25,6 +25,7 @@ Public Class CtlSettings
         UiTheme.StyleSecondaryButton(Me.btnRefresh)
         LoadBrandMark()
         Me.lblAppVersionValue.Text = ReadAssemblyVersion()
+        Me.lblTypographyValue.Text = FontService.StatusText
     End Sub
 
     Private Sub LoadBrandMark()

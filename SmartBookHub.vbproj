@@ -11,6 +11,7 @@
     <AssemblyName>SmartBookHub</AssemblyName>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>1.0.0.0</FileVersion>
+    <ApplicationIcon>assets\smartbookhub.ico</ApplicationIcon>
     <FileAlignment>512</FileAlignment>
     <MyType>WindowsFormsWithCustomSubMain</MyType>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
@@ -72,6 +73,7 @@
     </Compile>
     <Compile Include="Enums\Enums.vb" />
     <Compile Include="Models\UserModel.vb" />
+    <Compile Include="Models\UserSummaryModel.vb" />
     <Compile Include="Models\CategoryModel.vb" />
     <Compile Include="Models\BookModel.vb" />
     <Compile Include="Models\EbookModel.vb" />
@@ -83,9 +85,11 @@
     <Compile Include="Models\ReportModels.vb" />
     <Compile Include="Models\DashboardStats.vb" />
     <Compile Include="Data\AppConfig.vb" />
+    <Compile Include="Data\DatabaseNamePolicy.vb" />
     <Compile Include="Data\Database.vb" />
     <Compile Include="Data\DatabaseInitializer.vb" />
     <Compile Include="Security\PasswordHasher.vb" />
+    <Compile Include="Security\PasswordPolicy.vb" />
     <Compile Include="Repositories\UserRepository.vb" />
     <Compile Include="Repositories\DashboardRepository.vb" />
     <Compile Include="Repositories\CategoryRepository.vb" />
@@ -97,6 +101,7 @@
     <Compile Include="Repositories\EbookRepository.vb" />
     <Compile Include="Repositories\CoverReferenceRepository.vb" />
     <Compile Include="Services\AuthService.vb" />
+    <Compile Include="Services\UserManagementService.vb" />
     <Compile Include="Services\DashboardService.vb" />
     <Compile Include="Services\CategoryService.vb" />
     <Compile Include="Services\BookService.vb" />
@@ -111,6 +116,7 @@
     <Compile Include="Storage\StorageMigrationService.vb" />
     <Compile Include="Helpers\SessionContext.vb" />
     <Compile Include="Helpers\ModuleAccess.vb" />
+    <Compile Include="Helpers\FontService.vb" />
     <Compile Include="Helpers\UiTheme.vb" />
     <Compile Include="Helpers\Branding.vb" />
     <Compile Include="Helpers\Formatter.vb" />
@@ -205,6 +211,12 @@
     <Compile Include="Forms\CtlSettings.Designer.vb">
       <DependentUpon>CtlSettings.vb</DependentUpon>
     </Compile>
+    <Compile Include="Forms\CtlUserManagement.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmOperatorAccountEdit.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Forms\FrmPrintPreview.vb">
       <SubType>Form</SubType>
     </Compile>
@@ -235,6 +247,24 @@
     <Compile Include="Forms\FrmAbout.Designer.vb">
       <DependentUpon>FrmAbout.vb</DependentUpon>
     </Compile>
+    <Content Include="assets\fonts\Lora-Regular.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\fonts\Lora-Bold.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\fonts\Lora-Italic.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\fonts\Lora-BoldItalic.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\fonts\OFL.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="LICENSE">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>

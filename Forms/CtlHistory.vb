@@ -26,11 +26,219 @@ Public Class CtlHistory
     Private _currentDetails As List(Of TransactionHistoryDetailModel)
     Private _currentTotals As CartTotalsModel
     Private _appliedFilter As New HistoryFilterSnapshot(String.Empty, Nothing, Nothing)
+    Private _rootLayout As TableLayoutPanel
+    Private _historyGridHost As Panel
+    Private _filterFlow As FlowLayoutPanel
 
     Public Sub New()
         InitializeComponent()
+        BuildResponsiveLayout()
         ApplyTheme()
     End Sub
+
+    Private Sub BuildResponsiveLayout()
+        Me.pnlHeader.SuspendLayout()
+        Me.pnlHeader.Controls.Clear()
+        Me.pnlHeader.Dock = DockStyle.Top
+        Me.pnlHeader.AutoSize = True
+        Me.pnlHeader.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Me.pnlHeader.Padding = New Padding(12, 8, 12, 4)
+
+        Dim headerFlow As New FlowLayoutPanel() With {
+            .AutoSize = True,
+            .AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            .Dock = DockStyle.Top,
+            .FlowDirection = FlowDirection.LeftToRight,
+            .WrapContents = True,
+            .Margin = New Padding(0),
+            .Padding = New Padding(0)
+        }
+        Dim headerText As New TableLayoutPanel() With {
+            .ColumnCount = 1,
+            .RowCount = 2,
+            .Size = New Size(560, 72),
+            .Margin = New Padding(0, 0, 12, 0),
+            .Padding = New Padding(0)
+        }
+        headerText.RowStyles.Add(New RowStyle(SizeType.Absolute, 36.0F))
+        headerText.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        Me.lblHeading.AutoSize = False
+        Me.lblHeading.Dock = DockStyle.Fill
+        Me.lblHeading.TextAlign = ContentAlignment.MiddleLeft
+        Me.lblDescription.AutoSize = False
+        Me.lblDescription.Dock = DockStyle.Fill
+        Me.lblDescription.TextAlign = ContentAlignment.MiddleLeft
+        Me.lblDescription.AutoEllipsis = False
+        headerText.Controls.Add(Me.lblHeading, 0, 0)
+        headerText.Controls.Add(Me.lblDescription, 0, 1)
+
+        Dim headerActions As New FlowLayoutPanel() With {
+            .AutoSize = True,
+            .AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            .FlowDirection = FlowDirection.LeftToRight,
+            .WrapContents = False,
+            .Margin = New Padding(0, 4, 0, 0),
+            .Padding = New Padding(0)
+        }
+        Me.btnPrintList.Size = New Size(132, 36)
+        Me.btnPrintList.Margin = New Padding(0, 0, 8, 0)
+        Me.btnReload.Size = New Size(132, 36)
+        Me.btnReload.Margin = New Padding(0)
+        headerActions.Controls.Add(Me.btnPrintList)
+        headerActions.Controls.Add(Me.btnReload)
+        headerFlow.Controls.Add(headerText)
+        headerFlow.Controls.Add(headerActions)
+        Me.pnlHeader.Controls.Add(headerFlow)
+        Me.pnlHeader.ResumeLayout(False)
+
+        Me.pnlFilters.SuspendLayout()
+        Me.pnlFilters.Controls.Clear()
+        Me.pnlFilters.Dock = DockStyle.Top
+        Me.pnlFilters.AutoSize = True
+        Me.pnlFilters.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Me.pnlFilters.Padding = New Padding(12, 8, 12, 8)
+        _filterFlow = New FlowLayoutPanel() With {
+            .AutoSize = True,
+            .AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            .Dock = DockStyle.Top,
+            .FlowDirection = FlowDirection.LeftToRight,
+            .WrapContents = True,
+            .Margin = New Padding(0),
+            .Padding = New Padding(0)
+        }
+        _filterFlow.Controls.Add(CreateFilterField(Me.lblSearch, Me.txtSearch, 300))
+        _filterFlow.Controls.Add(CreateFilterField(Me.lblFrom, Me.dtpFrom, 214))
+        _filterFlow.Controls.Add(CreateFilterField(Me.lblTo, Me.dtpTo, 224))
+        Me.btnApply.Size = New Size(136, 34)
+        Me.btnApply.Margin = New Padding(0, 0, 8, 0)
+        Me.btnReset.Size = New Size(88, 34)
+        Me.btnReset.Margin = New Padding(0)
+        _filterFlow.Controls.Add(Me.btnApply)
+        _filterFlow.Controls.Add(Me.btnReset)
+        Me.pnlFilters.Controls.Add(_filterFlow)
+        Me.pnlFilters.ResumeLayout(False)
+
+        _historyGridHost = New Panel() With {
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0, 0, 0, 10),
+            .BackColor = UiTheme.Surface
+        }
+        Me.dgvHistory.Dock = DockStyle.Fill
+        Me.lblHistoryState.Dock = DockStyle.Fill
+        _historyGridHost.Controls.Add(Me.dgvHistory)
+        _historyGridHost.Controls.Add(Me.lblHistoryState)
+        Me.lblHistoryState.BringToFront()
+
+        Me.pnlDetail.SuspendLayout()
+        Me.pnlDetail.Controls.Clear()
+        Me.pnlDetail.Dock = DockStyle.Fill
+        Me.pnlDetail.Padding = New Padding(0)
+        Dim detailLayout As New TableLayoutPanel() With {
+            .ColumnCount = 1,
+            .RowCount = 3,
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0),
+            .Padding = New Padding(0)
+        }
+        detailLayout.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+        detailLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 78.0F))
+        detailLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        detailLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 42.0F))
+
+        Me.pnlDetailHeader.Controls.Clear()
+        Me.pnlDetailHeader.Dock = DockStyle.Fill
+        Me.pnlDetailHeader.Padding = New Padding(8, 4, 8, 4)
+        Dim detailHeaderLayout As New TableLayoutPanel() With {
+            .ColumnCount = 2,
+            .RowCount = 1,
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0),
+            .Padding = New Padding(0)
+        }
+        detailHeaderLayout.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+        detailHeaderLayout.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 148.0F))
+        detailHeaderLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        Dim detailText As New TableLayoutPanel() With {
+            .ColumnCount = 1,
+            .RowCount = 2,
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0, 0, 8, 0),
+            .Padding = New Padding(0)
+        }
+        detailText.RowStyles.Add(New RowStyle(SizeType.Absolute, 28.0F))
+        detailText.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        detailText.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+        Me.lblDetailTitle.AutoSize = False
+        Me.lblDetailTitle.Dock = DockStyle.Fill
+        Me.lblDetailTitle.TextAlign = ContentAlignment.MiddleLeft
+        Me.lblDetailMeta.AutoSize = False
+        Me.lblDetailMeta.Dock = DockStyle.Fill
+        Me.lblDetailMeta.AutoEllipsis = False
+        Me.lblDetailMeta.TextAlign = ContentAlignment.MiddleLeft
+        detailText.Controls.Add(Me.lblDetailTitle, 0, 0)
+        detailText.Controls.Add(Me.lblDetailMeta, 0, 1)
+        Me.btnPrintDetail.Dock = DockStyle.Fill
+        Me.btnPrintDetail.Margin = New Padding(0, 8, 0, 4)
+        detailHeaderLayout.Controls.Add(detailText, 0, 0)
+        detailHeaderLayout.Controls.Add(Me.btnPrintDetail, 1, 0)
+        Me.pnlDetailHeader.Controls.Add(detailHeaderLayout)
+
+        Me.pnlDetailFooter.Controls.Clear()
+        Me.pnlDetailFooter.Dock = DockStyle.Fill
+        Me.lblDetailTotals.Dock = DockStyle.Fill
+        Me.lblDetailTotals.AutoEllipsis = False
+        Me.pnlDetailFooter.Controls.Add(Me.lblDetailTotals)
+        Me.dgvDetails.Dock = DockStyle.Fill
+        detailLayout.Controls.Add(Me.pnlDetailHeader, 0, 0)
+        detailLayout.Controls.Add(Me.dgvDetails, 0, 1)
+        detailLayout.Controls.Add(Me.pnlDetailFooter, 0, 2)
+        Me.pnlDetail.Controls.Add(detailLayout)
+        Me.pnlDetail.ResumeLayout(False)
+
+        _rootLayout = New TableLayoutPanel() With {
+            .ColumnCount = 1,
+            .RowCount = 4,
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0),
+            .Padding = New Padding(8)
+        }
+        _rootLayout.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+        _rootLayout.RowStyles.Add(New RowStyle(SizeType.AutoSize))
+        _rootLayout.RowStyles.Add(New RowStyle(SizeType.AutoSize))
+        _rootLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 46.0F))
+        _rootLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 54.0F))
+        _rootLayout.Controls.Add(Me.pnlHeader, 0, 0)
+        _rootLayout.Controls.Add(Me.pnlFilters, 0, 1)
+        _rootLayout.Controls.Add(_historyGridHost, 0, 2)
+        _rootLayout.Controls.Add(Me.pnlDetail, 0, 3)
+
+        Me.Controls.Clear()
+        Me.Controls.Add(_rootLayout)
+    End Sub
+
+    Private Shared Function CreateFilterField(caption As Label,
+                                              editor As Control,
+                                              preferredWidth As Integer) As TableLayoutPanel
+        Dim field As New TableLayoutPanel() With {
+            .ColumnCount = 2,
+            .RowCount = 1,
+            .Size = New Size(preferredWidth, 36),
+            .MinimumSize = New Size(190, 36),
+            .Margin = New Padding(0, 0, 10, 6),
+            .Padding = New Padding(0)
+        }
+        field.ColumnStyles.Add(New ColumnStyle(SizeType.AutoSize))
+        field.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+        field.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        caption.AutoSize = True
+        caption.Anchor = AnchorStyles.Left
+        caption.Margin = New Padding(0, 0, 8, 0)
+        editor.Dock = DockStyle.Fill
+        editor.Margin = New Padding(0, 2, 0, 2)
+        field.Controls.Add(caption, 0, 0)
+        field.Controls.Add(editor, 1, 0)
+        Return field
+    End Function
 
     Private Sub ApplyTheme()
         UiTheme.StylePrimaryButton(Me.btnApply)

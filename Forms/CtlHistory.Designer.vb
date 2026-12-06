@@ -454,7 +454,7 @@ Partial Public Class CtlHistory
         '
         ' CtlHistory
         '
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.BackColor = UiTheme.AppBackground
         Me.Controls.Add(Me.dgvHistory)
         Me.Controls.Add(Me.lblHistoryState)

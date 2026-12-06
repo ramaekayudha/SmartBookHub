@@ -239,7 +239,7 @@ Partial Public Class CtlBooks
         '
         ' CtlBooks
         '
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.BackColor = UiTheme.AppBackground
         Me.Controls.Add(Me.lblState)
         Me.Controls.Add(Me.dgvBooks)

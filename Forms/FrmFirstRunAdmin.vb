@@ -4,6 +4,7 @@ Option Infer On
 
 Imports System
 Imports System.Windows.Forms
+Imports SmartBookHub.Security
 Imports SmartBookHub.Services
 
 Partial Public Class FrmFirstRunAdmin
@@ -31,16 +32,17 @@ Partial Public Class FrmFirstRunAdmin
             Me.txtUsername.Focus()
             Return
         End If
-        If password.Length < 6 Then
-            Me.lblError.Text = "Password minimal 6 karakter."
-            Me.txtPassword.Focus()
+        Try
+            PasswordPolicy.ValidateConfirmation(password, confirmation)
+        Catch ex As ArgumentException
+            Me.lblError.Text = ex.Message
+            If ex.ParamName = "confirmation" Then
+                Me.txtConfirm.Focus()
+            Else
+                Me.txtPassword.Focus()
+            End If
             Return
-        End If
-        If Not String.Equals(password, confirmation, StringComparison.Ordinal) Then
-            Me.lblError.Text = "Konfirmasi password tidak cocok."
-            Me.txtConfirm.Focus()
-            Return
-        End If
+        End Try
 
         Try
             _authService.CreateInitialAdministrator(username, password)

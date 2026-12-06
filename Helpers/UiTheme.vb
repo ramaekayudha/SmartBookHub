@@ -35,12 +35,24 @@ Namespace Helpers
         Public Shared ReadOnly SidebarText As Color = Color.FromArgb(226, 232, 240)
 
         ' Tipografi
-        Public Shared ReadOnly FontBody As Font = New Font("Segoe UI", 9.0F, FontStyle.Regular)
-        Public Shared ReadOnly FontSmall As Font = New Font("Segoe UI", 8.25F, FontStyle.Regular)
-        Public Shared ReadOnly FontLabel As Font = New Font("Segoe UI", 9.5F, FontStyle.Regular)
-        Public Shared ReadOnly FontH2 As Font = New Font("Segoe UI", 12.0F, FontStyle.Bold)
-        Public Shared ReadOnly FontTitle As Font = New Font("Segoe UI", 20.0F, FontStyle.Bold)
-        Public Shared ReadOnly FontCardValue As Font = New Font("Segoe UI", 22.0F, FontStyle.Bold)
+        Public Shared ReadOnly FontBody As Font =
+            FontService.GetSharedFont(9.0F, FontStyle.Regular)
+        Public Shared ReadOnly FontSmall As Font =
+            FontService.GetSharedFont(8.25F, FontStyle.Regular)
+        Public Shared ReadOnly FontLabel As Font =
+            FontService.GetSharedFont(9.5F, FontStyle.Regular)
+        Public Shared ReadOnly FontH2 As Font =
+            FontService.GetSharedFont(12.0F, FontStyle.Bold)
+        Public Shared ReadOnly FontTitle As Font =
+            FontService.GetSharedFont(20.0F, FontStyle.Bold)
+        Public Shared ReadOnly FontCardValue As Font =
+            FontService.GetSharedFont(22.0F, FontStyle.Bold)
+        Public Shared ReadOnly FontBrand As Font =
+            FontService.GetSharedFont(11.25F, FontStyle.Bold)
+        Public Shared ReadOnly FontBrandSubtitle As Font =
+            FontService.GetSharedFont(7.75F, FontStyle.Regular)
+        Public Shared ReadOnly FontCategory As Font =
+            FontService.GetSharedFont(7.5F, FontStyle.Regular)
 
         ''' <summary>Menata tombol sebagai aksi utama (accent).</summary>
         Public Shared Sub StylePrimaryButton(button As Button)

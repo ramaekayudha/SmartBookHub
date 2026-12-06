@@ -112,7 +112,7 @@ Partial Public Class FrmPrintPreview
         '
         ' FrmPrintPreview
         '
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.BackColor = UiTheme.AppBackground
         Me.CancelButton = Me.btnClose
         Me.ClientSize = New Size(1100, 720)
