@@ -120,6 +120,10 @@ Partial Public Class FrmMain
             Dim customers As New CtlCustomers()
             customers.Dock = DockStyle.Fill
             Me.pnlContent.Controls.Add(customers)
+        ElseIf key = "transaksi" Then
+            Dim transactions As New CtlTransactions()
+            transactions.Dock = DockStyle.Fill
+            Me.pnlContent.Controls.Add(transactions)
         Else
             Me.pnlContent.Controls.Add(CreatePlaceholder(title))
         End If
@@ -137,6 +141,8 @@ Partial Public Class FrmMain
                 Return "Kelola kategori yang dipakai buku dan ebook."
             Case "pelanggan"
                 Return "Kelola data pelanggan: nama, nomor telepon, email, dan alamat."
+            Case "transaksi"
+                Return "Susun keranjang dari buku dan ebook, hitung total, lalu catat metode pembayaran."
             Case Else
                 Return "Modul ini akan tersedia pada milestone berikutnya."
         End Select
