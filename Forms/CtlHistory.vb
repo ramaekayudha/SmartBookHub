@@ -8,6 +8,7 @@ Imports System.Drawing
 Imports System.Windows.Forms
 Imports SmartBookHub.Enums
 Imports SmartBookHub.Helpers
+Imports SmartBookHub.Helpers.Printing
 Imports SmartBookHub.Models
 Imports SmartBookHub.Services
 
@@ -21,6 +22,9 @@ Public Class CtlHistory
     Private ReadOnly _service As New TransactionHistoryService()
     Private _items As New List(Of TransactionHistoryModel)()
     Private _suspendSelection As Boolean
+    Private _currentItem As TransactionHistoryModel
+    Private _currentDetails As List(Of TransactionHistoryDetailModel)
+    Private _currentTotals As CartTotalsModel
 
     Public Sub New()
         InitializeComponent()
@@ -31,6 +35,8 @@ Public Class CtlHistory
         UiTheme.StylePrimaryButton(Me.btnApply)
         UiTheme.StyleSecondaryButton(Me.btnReload)
         UiTheme.StyleSecondaryButton(Me.btnReset)
+        UiTheme.StyleSecondaryButton(Me.btnPrintList)
+        UiTheme.StyleSecondaryButton(Me.btnPrintDetail)
 
         StyleGrid(Me.dgvHistory)
         StyleGrid(Me.dgvDetails)
@@ -131,10 +137,7 @@ Public Class CtlHistory
     End Function
 
     Private Shared Function CustomerLabel(name As String) As String
-        If String.IsNullOrWhiteSpace(name) Then
-            Return "Tanpa pelanggan (Umum)"
-        End If
-        Return name
+        Return Formatter.Pelanggan(name)
     End Function
 
     Private Sub ShowState(text As String, color As Color)
@@ -158,6 +161,8 @@ Public Class CtlHistory
         Me.btnApply.Enabled = False
         Me.btnReload.Enabled = False
         Me.btnReset.Enabled = False
+        Me.btnPrintList.Enabled = False
+        Me.btnPrintDetail.Enabled = False
     End Sub
 
     Private Sub dgvHistory_SelectionChanged(sender As Object, e As EventArgs) Handles dgvHistory.SelectionChanged
@@ -198,26 +203,31 @@ Public Class CtlHistory
             Me.lblDetailTotals.Text = "Subtotal: " & Formatter.Rupiah(totals.Subtotal) &
                 "        PPN: " & Formatter.Rupiah(totals.Tax) &
                 "        Total: " & Formatter.Rupiah(totals.Total)
+
+            _currentItem = item
+            _currentDetails = details
+            _currentTotals = totals
+            Me.btnPrintDetail.Enabled = True
         Catch ex As UnauthorizedAccessException
             ClearDetails()
             MessageBox.Show(Me, "Anda tidak memiliki akses ke detail transaksi.", "Akses Ditolak",
                             MessageBoxButtons.OK, MessageBoxIcon.Warning)
         Catch ex As Exception
-            Me.dgvDetails.Rows.Clear()
-            Me.lblDetailTotals.Text = ""
+            ClearDetails()
             MessageBox.Show(Me, "Detail transaksi gagal dimuat. Periksa koneksi database.", "Kesalahan",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Sub
 
     Private Shared Function DetailTitle(detail As TransactionHistoryDetailModel) As String
-        If String.IsNullOrWhiteSpace(detail.ProductTitle) Then
-            Return "Produk tidak tersedia (ID " & detail.ProductID.ToString() & ")"
-        End If
-        Return detail.ProductTitle
+        Return Formatter.Produk(detail.ProductTitle, detail.ProductID)
     End Function
 
     Private Sub ClearDetails()
+        _currentItem = Nothing
+        _currentDetails = Nothing
+        _currentTotals = Nothing
+        Me.btnPrintDetail.Enabled = False
         Me.lblDetailMeta.Text = "Pilih transaksi untuk melihat detail."
         Me.lblDetailTotals.Text = ""
         Me.dgvDetails.Rows.Clear()
@@ -244,5 +254,52 @@ Public Class CtlHistory
             LoadHistory()
         End If
     End Sub
+
+    Private Sub btnPrintList_Click(sender As Object, e As EventArgs) Handles btnPrintList.Click
+        If _items.Count = 0 Then
+            MessageBox.Show(Me, "Tidak ada transaksi untuk dicetak pada filter saat ini.", "Cetak Riwayat",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Return
+        End If
+
+        Dim model As PrintDocumentModel = PrintModelFactory.CreateHistoryList(_items, FilterDescription(), DateTime.Now)
+        Using document As New SmartBookHubPrintDocument(model)
+            Dim result As PrintRunResult = PrintPreviewRunner.Run(document, Me)
+            PrintResultPresenter.Show(Me, result)
+        End Using
+    End Sub
+
+    Private Sub btnPrintDetail_Click(sender As Object, e As EventArgs) Handles btnPrintDetail.Click
+        If _currentItem Is Nothing OrElse _currentDetails Is Nothing OrElse _currentTotals Is Nothing Then
+            MessageBox.Show(Me, "Pilih transaksi terlebih dahulu untuk mencetak detail.", "Cetak Detail",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Return
+        End If
+
+        Dim model As PrintDocumentModel = PrintModelFactory.CreateTransactionDetail(
+            _currentItem, _currentDetails, _currentTotals, DateTime.Now)
+        Using document As New SmartBookHubPrintDocument(model)
+            Dim result As PrintRunResult = PrintPreviewRunner.Run(document, Me)
+            PrintResultPresenter.Show(Me, result)
+        End Using
+    End Sub
+
+    Private Function FilterDescription() As String
+        Dim parts As New List(Of String)()
+        Dim term As String = Me.txtSearch.Text.Trim()
+        If term.Length > 0 Then
+            parts.Add("Kata kunci: " & term)
+        End If
+        If Me.dtpFrom.Checked Then
+            parts.Add("Dari: " & Formatter.TanggalSaja(Me.dtpFrom.Value))
+        End If
+        If Me.dtpTo.Checked Then
+            parts.Add("Sampai: " & Formatter.TanggalSaja(Me.dtpTo.Value))
+        End If
+        If parts.Count = 0 Then
+            Return "Semua transaksi tersimpan"
+        End If
+        Return String.Join("  |  ", parts)
+    End Function
 
 End Class

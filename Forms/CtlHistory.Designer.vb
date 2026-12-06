@@ -16,6 +16,7 @@ Partial Public Class CtlHistory
     Friend WithEvents lblHeading As Label
     Friend WithEvents lblDescription As Label
     Friend WithEvents btnReload As Button
+    Friend WithEvents btnPrintList As Button
     Friend WithEvents pnlFilters As Panel
     Friend WithEvents lblSearch As Label
     Friend WithEvents txtSearch As TextBox
@@ -37,6 +38,7 @@ Partial Public Class CtlHistory
     Friend WithEvents pnlDetailHeader As Panel
     Friend WithEvents lblDetailTitle As Label
     Friend WithEvents lblDetailMeta As Label
+    Friend WithEvents btnPrintDetail As Button
     Friend WithEvents pnlDetailFooter As Panel
     Friend WithEvents lblDetailTotals As Label
     Friend WithEvents dgvDetails As DataGridView
@@ -59,6 +61,7 @@ Partial Public Class CtlHistory
         Me.lblHeading = New Label()
         Me.lblDescription = New Label()
         Me.btnReload = New Button()
+        Me.btnPrintList = New Button()
         Me.pnlFilters = New Panel()
         Me.lblSearch = New Label()
         Me.txtSearch = New TextBox()
@@ -80,6 +83,7 @@ Partial Public Class CtlHistory
         Me.pnlDetailHeader = New Panel()
         Me.lblDetailTitle = New Label()
         Me.lblDetailMeta = New Label()
+        Me.btnPrintDetail = New Button()
         Me.pnlDetailFooter = New Panel()
         Me.lblDetailTotals = New Label()
         Me.dgvDetails = New DataGridView()
@@ -103,6 +107,7 @@ Partial Public Class CtlHistory
         Me.pnlHeader.Controls.Add(Me.lblHeading)
         Me.pnlHeader.Controls.Add(Me.lblDescription)
         Me.pnlHeader.Controls.Add(Me.btnReload)
+        Me.pnlHeader.Controls.Add(Me.btnPrintList)
         Me.pnlHeader.Dock = DockStyle.Top
         Me.pnlHeader.Name = "pnlHeader"
         Me.pnlHeader.Size = New Size(900, 84)
@@ -135,6 +140,15 @@ Partial Public Class CtlHistory
         Me.btnReload.Size = New Size(120, 32)
         Me.btnReload.TabIndex = 0
         Me.btnReload.Text = "Muat Ulang"
+        '
+        ' btnPrintList
+        '
+        Me.btnPrintList.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        Me.btnPrintList.Location = New Point(626, 12)
+        Me.btnPrintList.Name = "btnPrintList"
+        Me.btnPrintList.Size = New Size(120, 32)
+        Me.btnPrintList.TabIndex = 1
+        Me.btnPrintList.Text = "Cetak Daftar"
         '
         ' pnlFilters
         '
@@ -325,6 +339,7 @@ Partial Public Class CtlHistory
         Me.pnlDetailHeader.BackColor = UiTheme.Surface
         Me.pnlDetailHeader.Controls.Add(Me.lblDetailTitle)
         Me.pnlDetailHeader.Controls.Add(Me.lblDetailMeta)
+        Me.pnlDetailHeader.Controls.Add(Me.btnPrintDetail)
         Me.pnlDetailHeader.Dock = DockStyle.Top
         Me.pnlDetailHeader.Name = "pnlDetailHeader"
         Me.pnlDetailHeader.Size = New Size(900, 58)
@@ -346,8 +361,18 @@ Partial Public Class CtlHistory
         Me.lblDetailMeta.ForeColor = UiTheme.SecondaryText
         Me.lblDetailMeta.Location = New Point(2, 34)
         Me.lblDetailMeta.Name = "lblDetailMeta"
-        Me.lblDetailMeta.Size = New Size(860, 19)
+        Me.lblDetailMeta.Size = New Size(720, 19)
         Me.lblDetailMeta.Text = "Pilih transaksi untuk melihat detail."
+        '
+        ' btnPrintDetail
+        '
+        Me.btnPrintDetail.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        Me.btnPrintDetail.Enabled = False
+        Me.btnPrintDetail.Location = New Point(748, 12)
+        Me.btnPrintDetail.Name = "btnPrintDetail"
+        Me.btnPrintDetail.Size = New Size(140, 30)
+        Me.btnPrintDetail.TabIndex = 0
+        Me.btnPrintDetail.Text = "Cetak Detail"
         '
         ' pnlDetailFooter
         '

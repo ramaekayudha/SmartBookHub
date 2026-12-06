@@ -128,6 +128,10 @@ Partial Public Class FrmMain
             Dim history As New CtlHistory()
             history.Dock = DockStyle.Fill
             Me.pnlContent.Controls.Add(history)
+        ElseIf key = "laporan" Then
+            Dim reports As New CtlReports()
+            reports.Dock = DockStyle.Fill
+            Me.pnlContent.Controls.Add(reports)
         Else
             Me.pnlContent.Controls.Add(CreatePlaceholder(title))
         End If
@@ -149,6 +153,8 @@ Partial Public Class FrmMain
                 Return "Susun keranjang dari buku dan ebook, hitung total, lalu catat metode pembayaran."
             Case "riwayat"
                 Return "Telusuri transaksi tersimpan beserta pelanggan, metode pembayaran, dan rincian item."
+            Case "laporan"
+                Return "Laporan penjualan harian, bulanan, dan tahunan dari transaksi tersimpan, siap dicetak."
             Case Else
                 Return "Modul ini akan tersedia pada milestone berikutnya."
         End Select
