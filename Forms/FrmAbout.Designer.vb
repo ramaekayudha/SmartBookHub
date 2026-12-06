@@ -121,39 +121,39 @@ Partial Public Class FrmAbout
         '
         ' lblTeamHeader
         '
-        Me.lblTeamHeader.Font = New Font("Consolas", 10.0F, FontStyle.Regular)
+        Me.lblTeamHeader.Font = UiTheme.FontLabel
         Me.lblTeamHeader.ForeColor = UiTheme.SecondaryText
         Me.lblTeamHeader.Location = New Point(16, 50)
         Me.lblTeamHeader.Name = "lblTeamHeader"
         Me.lblTeamHeader.Size = New Size(600, 22)
-        Me.lblTeamHeader.Text = "No   Nama                             NIM"
+        Me.lblTeamHeader.Text = "Anggota tim"
         '
         ' lblMember1
         '
-        Me.lblMember1.Font = New Font("Consolas", 10.0F, FontStyle.Regular)
+        Me.lblMember1.Font = UiTheme.FontLabel
         Me.lblMember1.ForeColor = UiTheme.PrimaryText
         Me.lblMember1.Location = New Point(16, 84)
         Me.lblMember1.Name = "lblMember1"
         Me.lblMember1.Size = New Size(600, 24)
-        Me.lblMember1.Text = "1        Rama Eka Yudha                        250401010385"
+        Me.lblMember1.Text = "1. Rama Eka Yudha - 250401010385"
         '
         ' lblMember2
         '
-        Me.lblMember2.Font = New Font("Consolas", 10.0F, FontStyle.Regular)
+        Me.lblMember2.Font = UiTheme.FontLabel
         Me.lblMember2.ForeColor = UiTheme.PrimaryText
         Me.lblMember2.Location = New Point(16, 116)
         Me.lblMember2.Name = "lblMember2"
         Me.lblMember2.Size = New Size(600, 24)
-        Me.lblMember2.Text = "2        Aditya Nanda                              250401010388"
+        Me.lblMember2.Text = "2. Aditya Nanda - 250401010388"
         '
         ' lblMember3
         '
-        Me.lblMember3.Font = New Font("Consolas", 10.0F, FontStyle.Regular)
+        Me.lblMember3.Font = UiTheme.FontLabel
         Me.lblMember3.ForeColor = UiTheme.PrimaryText
         Me.lblMember3.Location = New Point(16, 148)
         Me.lblMember3.Name = "lblMember3"
         Me.lblMember3.Size = New Size(600, 24)
-        Me.lblMember3.Text = "3        Febryadi Artha Diansyah          250401010404"
+        Me.lblMember3.Text = "3. Febryadi Artha Diansyah - 250401010404"
         '
         ' lblFooter
         '
@@ -175,7 +175,7 @@ Partial Public Class FrmAbout
         ' FrmAbout
         '
         Me.AcceptButton = Me.btnClose
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.BackColor = UiTheme.Surface
         Me.CancelButton = Me.btnClose
         Me.ClientSize = New Size(696, 480)

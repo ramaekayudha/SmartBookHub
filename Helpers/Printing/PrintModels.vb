@@ -30,30 +30,89 @@ Namespace Helpers.Printing
     Public Class PrintFontSet
         Implements IDisposable
 
-        Public Property AppName As New Font("Segoe UI", 13.0F, FontStyle.Bold)
-        Public Property Subtitle As New Font("Segoe UI", 8.5F, FontStyle.Regular)
-        Public Property Title As New Font("Segoe UI", 15.0F, FontStyle.Bold)
-        Public Property Body As New Font("Segoe UI", 9.0F, FontStyle.Regular)
-        Public Property Table As New Font("Segoe UI", 8.0F, FontStyle.Regular)
-        Public Property TableHeader As New Font("Segoe UI", 8.0F, FontStyle.Bold)
-        Public Property Summary As New Font("Segoe UI", 9.5F, FontStyle.Bold)
-        Public Property Footer As New Font("Segoe UI", 8.0F, FontStyle.Regular)
+        Private ReadOnly _appName As Font
+        Private ReadOnly _subtitle As Font
+        Private ReadOnly _title As Font
+        Private ReadOnly _body As Font
+        Private ReadOnly _table As Font
+        Private ReadOnly _tableHeader As Font
+        Private ReadOnly _summary As Font
+        Private ReadOnly _footer As Font
 
         Private _disposed As Boolean
+
+        Public Sub New()
+            _appName = FontService.CreateOwnedFont(13.0F, FontStyle.Bold)
+            _subtitle = FontService.CreateOwnedFont(8.5F, FontStyle.Regular)
+            _title = FontService.CreateOwnedFont(15.0F, FontStyle.Bold)
+            _body = FontService.CreateOwnedFont(9.0F, FontStyle.Regular)
+            _table = FontService.CreateOwnedFont(8.0F, FontStyle.Regular)
+            _tableHeader = FontService.CreateOwnedFont(8.0F, FontStyle.Bold)
+            _summary = FontService.CreateOwnedFont(9.5F, FontStyle.Bold)
+            _footer = FontService.CreateOwnedFont(8.0F, FontStyle.Regular)
+        End Sub
+
+        Public ReadOnly Property AppName As Font
+            Get
+                Return _appName
+            End Get
+        End Property
+
+        Public ReadOnly Property Subtitle As Font
+            Get
+                Return _subtitle
+            End Get
+        End Property
+
+        Public ReadOnly Property Title As Font
+            Get
+                Return _title
+            End Get
+        End Property
+
+        Public ReadOnly Property Body As Font
+            Get
+                Return _body
+            End Get
+        End Property
+
+        Public ReadOnly Property Table As Font
+            Get
+                Return _table
+            End Get
+        End Property
+
+        Public ReadOnly Property TableHeader As Font
+            Get
+                Return _tableHeader
+            End Get
+        End Property
+
+        Public ReadOnly Property Summary As Font
+            Get
+                Return _summary
+            End Get
+        End Property
+
+        Public ReadOnly Property Footer As Font
+            Get
+                Return _footer
+            End Get
+        End Property
 
         Public Sub Dispose() Implements IDisposable.Dispose
             If _disposed Then
                 Return
             End If
             _disposed = True
-            AppName.Dispose()
-            Subtitle.Dispose()
-            Title.Dispose()
-            Body.Dispose()
-            Table.Dispose()
-            TableHeader.Dispose()
-            Summary.Dispose()
-            Footer.Dispose()
+            _appName.Dispose()
+            _subtitle.Dispose()
+            _title.Dispose()
+            _body.Dispose()
+            _table.Dispose()
+            _tableHeader.Dispose()
+            _summary.Dispose()
+            _footer.Dispose()
         End Sub
     End Class
 

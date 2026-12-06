@@ -253,7 +253,7 @@ Partial Public Class FrmEbookDetail
         ' FrmEbookDetail
         '
         Me.AcceptButton = Me.btnClose
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.BackColor = UiTheme.Surface
         Me.CancelButton = Me.btnClose
         Me.ClientSize = New Size(794, 556)

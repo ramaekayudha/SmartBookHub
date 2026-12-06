@@ -11,6 +11,7 @@
     <AssemblyName>SmartBookHub</AssemblyName>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>1.0.0.0</FileVersion>
+    <ApplicationIcon>assets\smartbookhub.ico</ApplicationIcon>
     <FileAlignment>512</FileAlignment>
     <MyType>WindowsFormsWithCustomSubMain</MyType>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
@@ -115,6 +116,7 @@
     <Compile Include="Storage\StorageMigrationService.vb" />
     <Compile Include="Helpers\SessionContext.vb" />
     <Compile Include="Helpers\ModuleAccess.vb" />
+    <Compile Include="Helpers\FontService.vb" />
     <Compile Include="Helpers\UiTheme.vb" />
     <Compile Include="Helpers\Branding.vb" />
     <Compile Include="Helpers\Formatter.vb" />
@@ -245,6 +247,24 @@
     <Compile Include="Forms\FrmAbout.Designer.vb">
       <DependentUpon>FrmAbout.vb</DependentUpon>
     </Compile>
+    <Content Include="assets\fonts\Lora-Regular.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\fonts\Lora-Bold.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\fonts\Lora-Italic.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\fonts\Lora-BoldItalic.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\fonts\OFL.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="LICENSE">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>

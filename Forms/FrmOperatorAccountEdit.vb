@@ -51,7 +51,7 @@ Public Class FrmOperatorAccountEdit
     End Sub
 
     Private Sub BuildLayout()
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.BackColor = UiTheme.Surface
         Me.ClientSize = New Size(500, 372)
         Me.FormBorderStyle = FormBorderStyle.FixedDialog

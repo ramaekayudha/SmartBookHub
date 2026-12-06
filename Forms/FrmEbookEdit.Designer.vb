@@ -266,7 +266,7 @@ Partial Public Class FrmEbookEdit
         ' FrmEbookEdit
         '
         Me.AcceptButton = Me.btnSave
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.BackColor = UiTheme.Surface
         Me.CancelButton = Me.btnCancel
         Me.ClientSize = New Size(820, 596)

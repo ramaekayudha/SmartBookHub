@@ -91,7 +91,7 @@ Partial Public Class FrmCategoryEdit
         ' FrmCategoryEdit
         '
         Me.AcceptButton = Me.btnSave
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.BackColor = UiTheme.Surface
         Me.CancelButton = Me.btnCancel
         Me.ClientSize = New Size(440, 224)

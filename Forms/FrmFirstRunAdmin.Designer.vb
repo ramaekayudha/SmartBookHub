@@ -137,7 +137,7 @@ Partial Public Class FrmFirstRunAdmin
         '
         Me.AcceptButton = Me.btnSave
         Me.CancelButton = Me.btnCancel
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.BackColor = UiTheme.Surface
         Me.ClientSize = New Size(440, 380)
         Me.Controls.Add(Me.lblTitle)

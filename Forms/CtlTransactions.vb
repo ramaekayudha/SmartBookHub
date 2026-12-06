@@ -24,13 +24,413 @@ Public Class CtlTransactions
     Private _customers As New List(Of CustomerModel)()
     Private _checkoutAllowed As Boolean
     Private _cartTotalsValid As Boolean = True
+    Private _rootLayout As TableLayoutPanel
+    Private _bodyHost As Panel
+    Private _contentLayout As TableLayoutPanel
+    Private _leftStack As TableLayoutPanel
+    Private _productLayout As TableLayoutPanel
+    Private _cartLayout As TableLayoutPanel
+    Private _summaryLayout As TableLayoutPanel
+    Private _productToolbarLayout As TableLayoutPanel
+    Private _productToolbarCompact As Boolean?
 
     ''' <summary>Seam pengujian: mengganti refresh produk pasca-checkout.</summary>
     Private Shared _checkoutRefreshOverride As Action
 
     Public Sub New()
         InitializeComponent()
+        BuildResponsiveLayout()
         ApplyTheme()
+    End Sub
+
+    Private Sub BuildResponsiveLayout()
+        Me.SuspendLayout()
+
+        Me.pnlHeader.SuspendLayout()
+        Me.pnlHeader.Controls.Clear()
+        Me.pnlHeader.Dock = DockStyle.Top
+        Me.pnlHeader.Height = 92
+        Me.pnlHeader.Padding = New Padding(12, 8, 12, 8)
+
+        Dim headerLayout As New TableLayoutPanel() With {
+            .ColumnCount = 2,
+            .RowCount = 1,
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0),
+            .Padding = New Padding(0)
+        }
+        headerLayout.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+        headerLayout.ColumnStyles.Add(New ColumnStyle(SizeType.AutoSize))
+        headerLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        Dim headerText As New TableLayoutPanel() With {
+            .ColumnCount = 1,
+            .RowCount = 2,
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0, 0, 12, 0),
+            .Padding = New Padding(0)
+        }
+        headerText.RowStyles.Add(New RowStyle(SizeType.Absolute, 36.0F))
+        headerText.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        Me.lblHeading.AutoSize = False
+        Me.lblHeading.Dock = DockStyle.Fill
+        Me.lblHeading.TextAlign = ContentAlignment.MiddleLeft
+        Me.lblDescription.AutoSize = False
+        Me.lblDescription.Dock = DockStyle.Fill
+        Me.lblDescription.TextAlign = ContentAlignment.MiddleLeft
+        Me.lblDescription.AutoEllipsis = True
+        headerText.Controls.Add(Me.lblHeading, 0, 0)
+        headerText.Controls.Add(Me.lblDescription, 0, 1)
+
+        Me.btnReload.AutoSize = False
+        Me.btnReload.Size = New Size(168, 40)
+        Me.btnReload.Margin = New Padding(0)
+        Me.btnReload.Anchor = AnchorStyles.Right
+        headerLayout.Controls.Add(headerText, 0, 0)
+        headerLayout.Controls.Add(Me.btnReload, 1, 0)
+        Me.pnlHeader.Controls.Add(headerLayout)
+        Me.pnlHeader.ResumeLayout(False)
+
+        Me.pnlProducts.SuspendLayout()
+        Me.pnlProducts.Controls.Clear()
+        Me.pnlProducts.Dock = DockStyle.Fill
+        Me.pnlProducts.Padding = New Padding(8, 8, 8, 6)
+        _productLayout = New TableLayoutPanel() With {
+            .ColumnCount = 1,
+            .RowCount = 2,
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0),
+            .Padding = New Padding(0)
+        }
+        _productLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 88.0F))
+        _productLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        Me.pnlProductToolbar.Controls.Clear()
+        Me.pnlProductToolbar.Dock = DockStyle.Fill
+        Me.pnlProductToolbar.Padding = New Padding(4)
+        _productToolbarLayout = New TableLayoutPanel() With {
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0),
+            .Padding = New Padding(4),
+            .GrowStyle = TableLayoutPanelGrowStyle.FixedSize
+        }
+        Me.pnlProductToolbar.Controls.Add(_productToolbarLayout)
+        Dim productGridHost As New Panel() With {
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0),
+            .BackColor = UiTheme.Surface
+        }
+        Me.dgvProducts.Dock = DockStyle.Fill
+        productGridHost.Controls.Add(Me.dgvProducts)
+        _productLayout.Controls.Add(Me.pnlProductToolbar, 0, 0)
+        _productLayout.Controls.Add(productGridHost, 0, 1)
+        Me.pnlProducts.Controls.Add(_productLayout)
+        Me.pnlProducts.ResumeLayout(False)
+
+        Me.pnlCartToolbar.SuspendLayout()
+        Me.pnlCartToolbar.Controls.Clear()
+        Me.pnlCartToolbar.Dock = DockStyle.Top
+        Me.pnlCartToolbar.AutoSize = True
+        Me.pnlCartToolbar.AutoSizeMode = AutoSizeMode.GrowAndShrink
+        Me.pnlCartToolbar.Padding = New Padding(4, 4, 4, 8)
+        Dim cartActions As New FlowLayoutPanel() With {
+            .AutoSize = True,
+            .AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            .Dock = DockStyle.Top,
+            .FlowDirection = FlowDirection.LeftToRight,
+            .WrapContents = True,
+            .Margin = New Padding(0),
+            .Padding = New Padding(0)
+        }
+        Me.lblCartTitle.AutoSize = True
+        Me.lblCartTitle.Margin = New Padding(0, 5, 10, 0)
+        Me.numCartQty.Size = New Size(72, 28)
+        Me.numCartQty.Margin = New Padding(0, 3, 8, 0)
+        Me.btnUpdateQty.Size = New Size(118, 34)
+        Me.btnUpdateQty.Margin = New Padding(0, 0, 8, 0)
+        Me.btnRemoveItem.Size = New Size(106, 34)
+        Me.btnRemoveItem.Margin = New Padding(0)
+        cartActions.Controls.Add(Me.lblCartTitle)
+        cartActions.Controls.Add(Me.numCartQty)
+        cartActions.Controls.Add(Me.btnUpdateQty)
+        cartActions.Controls.Add(Me.btnRemoveItem)
+        Me.pnlCartToolbar.Controls.Add(cartActions)
+        Me.pnlCartToolbar.ResumeLayout(False)
+
+        Dim cartGridHost As New Panel() With {
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0),
+            .BackColor = UiTheme.Surface
+        }
+        Me.dgvCart.Dock = DockStyle.Fill
+        Me.lblCartState.Dock = DockStyle.Fill
+        cartGridHost.Controls.Add(Me.dgvCart)
+        cartGridHost.Controls.Add(Me.lblCartState)
+        Me.lblCartState.BringToFront()
+        _cartLayout = New TableLayoutPanel() With {
+            .ColumnCount = 1,
+            .RowCount = 2,
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0),
+            .Padding = New Padding(0)
+        }
+        _cartLayout.RowStyles.Add(New RowStyle(SizeType.AutoSize))
+        _cartLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        _cartLayout.Controls.Add(Me.pnlCartToolbar, 0, 0)
+        _cartLayout.Controls.Add(cartGridHost, 0, 1)
+
+        _leftStack = New TableLayoutPanel() With {
+            .ColumnCount = 1,
+            .RowCount = 2,
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0, 0, 12, 0),
+            .Padding = New Padding(0)
+        }
+        _leftStack.RowStyles.Add(New RowStyle(SizeType.Percent, 58.0F))
+        _leftStack.RowStyles.Add(New RowStyle(SizeType.Percent, 42.0F))
+        _leftStack.Controls.Add(Me.pnlProducts, 0, 0)
+        Dim cartPanel As New Panel() With {
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0),
+            .Padding = New Padding(0),
+            .BackColor = UiTheme.Surface
+        }
+        cartPanel.Controls.Add(_cartLayout)
+        _leftStack.Controls.Add(cartPanel, 0, 1)
+
+        Me.pnlSummary.SuspendLayout()
+        Me.pnlSummary.Controls.Clear()
+        Me.pnlSummary.Dock = DockStyle.Fill
+        Me.pnlSummary.MinimumSize = New Size(280, 0)
+        Me.pnlSummary.Padding = New Padding(16)
+        _summaryLayout = New TableLayoutPanel() With {
+            .ColumnCount = 2,
+            .RowCount = 10,
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0),
+            .Padding = New Padding(0)
+        }
+        _summaryLayout.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 48.0F))
+        _summaryLayout.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 52.0F))
+        _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 34.0F))
+        _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 22.0F))
+        _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 34.0F))
+        _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 22.0F))
+        _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 34.0F))
+        _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 28.0F))
+        _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 28.0F))
+        _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 36.0F))
+        _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 72.0F))
+        _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 46.0F))
+        Me.lblSummaryTitle.Dock = DockStyle.Fill
+        Me.lblSummaryTitle.AutoSize = False
+        Me.lblSummaryTitle.TextAlign = ContentAlignment.MiddleLeft
+        Me.lblCustomerCaption.Dock = DockStyle.Fill
+        Me.lblCustomerCaption.AutoSize = False
+        Me.lblCustomerCaption.TextAlign = ContentAlignment.MiddleLeft
+        Me.cboCustomer.Dock = DockStyle.Fill
+        Me.lblPaymentCaption.Dock = DockStyle.Fill
+        Me.lblPaymentCaption.AutoSize = False
+        Me.lblPaymentCaption.TextAlign = ContentAlignment.MiddleLeft
+        Me.cboPayment.Dock = DockStyle.Fill
+
+        ConfigureSummaryValue(Me.lblSubtotalCaption, Me.lblSubtotalValue)
+        ConfigureSummaryValue(Me.lblTaxCaption, Me.lblTaxValue)
+        ConfigureSummaryValue(Me.lblTotalCaption, Me.lblTotalValue)
+        Me.lblSummaryHint.Dock = DockStyle.Fill
+        Me.lblSummaryHint.AutoSize = False
+        Me.lblSummaryHint.TextAlign = ContentAlignment.MiddleLeft
+        Me.lblSummaryHint.Padding = New Padding(0, 4, 0, 4)
+        Me.btnCheckout.Dock = DockStyle.Fill
+        Me.btnCheckout.Margin = New Padding(0, 4, 0, 0)
+        For Each control As Control In New Control() {
+            Me.lblSummaryTitle, Me.lblCustomerCaption, Me.cboCustomer,
+            Me.lblPaymentCaption, Me.cboPayment, Me.lblSubtotalCaption, Me.lblSubtotalValue,
+            Me.lblTaxCaption, Me.lblTaxValue, Me.lblTotalCaption, Me.lblTotalValue,
+            Me.lblSummaryHint
+        }
+            control.Margin = New Padding(0)
+        Next
+        _summaryLayout.Controls.Add(Me.lblSummaryTitle, 0, 0)
+        _summaryLayout.SetColumnSpan(Me.lblSummaryTitle, 2)
+        _summaryLayout.Controls.Add(Me.lblCustomerCaption, 0, 1)
+        _summaryLayout.SetColumnSpan(Me.lblCustomerCaption, 2)
+        _summaryLayout.Controls.Add(Me.cboCustomer, 0, 2)
+        _summaryLayout.SetColumnSpan(Me.cboCustomer, 2)
+        _summaryLayout.Controls.Add(Me.lblPaymentCaption, 0, 3)
+        _summaryLayout.SetColumnSpan(Me.lblPaymentCaption, 2)
+        _summaryLayout.Controls.Add(Me.cboPayment, 0, 4)
+        _summaryLayout.SetColumnSpan(Me.cboPayment, 2)
+        _summaryLayout.Controls.Add(Me.lblSubtotalCaption, 0, 5)
+        _summaryLayout.Controls.Add(Me.lblSubtotalValue, 1, 5)
+        _summaryLayout.Controls.Add(Me.lblTaxCaption, 0, 6)
+        _summaryLayout.Controls.Add(Me.lblTaxValue, 1, 6)
+        _summaryLayout.Controls.Add(Me.lblTotalCaption, 0, 7)
+        _summaryLayout.Controls.Add(Me.lblTotalValue, 1, 7)
+        _summaryLayout.Controls.Add(Me.lblSummaryHint, 0, 8)
+        _summaryLayout.SetColumnSpan(Me.lblSummaryHint, 2)
+        _summaryLayout.Controls.Add(Me.btnCheckout, 0, 9)
+        _summaryLayout.SetColumnSpan(Me.btnCheckout, 2)
+        Me.pnlSummary.Controls.Add(_summaryLayout)
+        Me.pnlSummary.ResumeLayout(False)
+
+        _bodyHost = New Panel() With {
+            .Dock = DockStyle.Fill,
+            .AutoScroll = True,
+            .BackColor = UiTheme.AppBackground,
+            .Margin = New Padding(0),
+            .Padding = New Padding(8)
+        }
+        _contentLayout = New TableLayoutPanel() With {
+            .ColumnCount = 2,
+            .RowCount = 1,
+            .Location = New Point(0, 0),
+            .Margin = New Padding(0),
+            .Padding = New Padding(0)
+        }
+        _bodyHost.Controls.Add(_contentLayout)
+        _rootLayout = New TableLayoutPanel() With {
+            .ColumnCount = 1,
+            .RowCount = 2,
+            .Dock = DockStyle.Fill,
+            .Margin = New Padding(0),
+            .Padding = New Padding(0)
+        }
+        _rootLayout.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+        _rootLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 92.0F))
+        _rootLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+        _rootLayout.Controls.Add(Me.pnlHeader, 0, 0)
+        _rootLayout.Controls.Add(_bodyHost, 0, 1)
+
+        Me.Controls.Clear()
+        Me.Controls.Add(_rootLayout)
+        AddHandler Me.SizeChanged, AddressOf ApplyResponsiveLayout
+        AddHandler _bodyHost.SizeChanged, AddressOf ApplyResponsiveLayout
+        AddHandler Me.pnlProductToolbar.SizeChanged, AddressOf ConfigureProductToolbarLayout
+        Me.ResumeLayout(True)
+
+        ConfigureProductToolbarLayout(Nothing, EventArgs.Empty)
+        ApplyResponsiveLayout(Nothing, EventArgs.Empty)
+    End Sub
+
+    Private Shared Sub ConfigureSummaryValue(caption As Label, value As Label)
+        caption.AutoSize = False
+        caption.Dock = DockStyle.Fill
+        caption.TextAlign = ContentAlignment.MiddleLeft
+        value.AutoSize = False
+        value.Dock = DockStyle.Fill
+        value.TextAlign = ContentAlignment.MiddleRight
+    End Sub
+
+    Private Sub ConfigureProductToolbarLayout(sender As Object, e As EventArgs)
+        If _productToolbarLayout Is Nothing Then
+            Return
+        End If
+
+        Dim compact As Boolean = Me.pnlProductToolbar.ClientSize.Width < 620
+        If _productToolbarCompact.HasValue AndAlso _productToolbarCompact.Value = compact Then
+            Return
+        End If
+        _productToolbarCompact = compact
+        _productToolbarLayout.SuspendLayout()
+        _productToolbarLayout.Controls.Clear()
+        _productToolbarLayout.ColumnStyles.Clear()
+        _productToolbarLayout.RowStyles.Clear()
+
+        If compact Then
+            _productToolbarLayout.ColumnCount = 3
+            _productToolbarLayout.RowCount = 2
+            _productToolbarLayout.ColumnStyles.Add(New ColumnStyle(SizeType.AutoSize))
+            _productToolbarLayout.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+            _productToolbarLayout.ColumnStyles.Add(New ColumnStyle(SizeType.AutoSize))
+            _productToolbarLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 50.0F))
+            _productToolbarLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 50.0F))
+            Me.lblProductSearch.Margin = New Padding(0, 5, 8, 0)
+            Me.txtProductSearch.Dock = DockStyle.Fill
+            Me.txtProductSearch.Margin = New Padding(0, 2, 8, 4)
+            Me.btnProductSearch.Size = New Size(76, 32)
+            Me.btnProductSearch.Margin = New Padding(0, 0, 0, 4)
+            Me.lblQty.Margin = New Padding(0, 5, 8, 0)
+            Me.numQty.Size = New Size(76, 28)
+            Me.numQty.Anchor = AnchorStyles.Left
+            Me.numQty.Margin = New Padding(0, 2, 8, 0)
+            Me.btnAddToCart.Size = New Size(152, 32)
+            Me.btnAddToCart.Margin = New Padding(0)
+            _productToolbarLayout.Controls.Add(Me.lblProductSearch, 0, 0)
+            _productToolbarLayout.Controls.Add(Me.txtProductSearch, 1, 0)
+            _productToolbarLayout.Controls.Add(Me.btnProductSearch, 2, 0)
+            _productToolbarLayout.Controls.Add(Me.lblQty, 0, 1)
+            _productToolbarLayout.Controls.Add(Me.numQty, 1, 1)
+            _productToolbarLayout.Controls.Add(Me.btnAddToCart, 2, 1)
+        Else
+            _productToolbarLayout.ColumnCount = 6
+            _productToolbarLayout.RowCount = 1
+            _productToolbarLayout.ColumnStyles.Add(New ColumnStyle(SizeType.AutoSize))
+            _productToolbarLayout.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+            _productToolbarLayout.ColumnStyles.Add(New ColumnStyle(SizeType.AutoSize))
+            _productToolbarLayout.ColumnStyles.Add(New ColumnStyle(SizeType.AutoSize))
+            _productToolbarLayout.ColumnStyles.Add(New ColumnStyle(SizeType.AutoSize))
+            _productToolbarLayout.ColumnStyles.Add(New ColumnStyle(SizeType.AutoSize))
+            _productToolbarLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+            Me.lblProductSearch.Margin = New Padding(0, 7, 8, 0)
+            Me.txtProductSearch.Dock = DockStyle.Fill
+            Me.txtProductSearch.Margin = New Padding(0, 4, 8, 0)
+            Me.btnProductSearch.Size = New Size(76, 34)
+            Me.btnProductSearch.Margin = New Padding(0, 0, 14, 0)
+            Me.lblQty.Margin = New Padding(0, 7, 8, 0)
+            Me.numQty.Size = New Size(72, 28)
+            Me.numQty.Anchor = AnchorStyles.Left
+            Me.numQty.Margin = New Padding(0, 3, 12, 0)
+            Me.btnAddToCart.Size = New Size(152, 34)
+            Me.btnAddToCart.Margin = New Padding(0)
+            _productToolbarLayout.Controls.Add(Me.lblProductSearch, 0, 0)
+            _productToolbarLayout.Controls.Add(Me.txtProductSearch, 1, 0)
+            _productToolbarLayout.Controls.Add(Me.btnProductSearch, 2, 0)
+            _productToolbarLayout.Controls.Add(Me.lblQty, 3, 0)
+            _productToolbarLayout.Controls.Add(Me.numQty, 4, 0)
+            _productToolbarLayout.Controls.Add(Me.btnAddToCart, 5, 0)
+        End If
+        _productToolbarLayout.ResumeLayout(True)
+    End Sub
+
+    Private Sub ApplyResponsiveLayout(sender As Object, e As EventArgs)
+        If _bodyHost Is Nothing OrElse _contentLayout Is Nothing Then
+            Return
+        End If
+
+        Dim availableWidth As Integer = Math.Max(0, _bodyHost.ClientSize.Width)
+        Dim availableHeight As Integer = Math.Max(0, _bodyHost.ClientSize.Height)
+        Dim compact As Boolean = availableWidth < 980
+        Dim contentWidth As Integer = Math.Max(availableWidth, If(compact, 600, 0))
+        Dim contentHeight As Integer = If(compact, Math.Max(920, availableHeight), availableHeight)
+
+        _contentLayout.SuspendLayout()
+        _contentLayout.Controls.Clear()
+        _contentLayout.ColumnStyles.Clear()
+        _contentLayout.RowStyles.Clear()
+        _contentLayout.Size = New Size(contentWidth, contentHeight)
+        If compact Then
+            _contentLayout.ColumnCount = 1
+            _contentLayout.RowCount = 2
+            _contentLayout.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+            _contentLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 54.0F))
+            _contentLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 46.0F))
+            _leftStack.Margin = New Padding(0, 0, 0, 12)
+            Me.pnlSummary.Margin = New Padding(0)
+            _contentLayout.Controls.Add(_leftStack, 0, 0)
+            _contentLayout.Controls.Add(Me.pnlSummary, 0, 1)
+        Else
+            _contentLayout.ColumnCount = 2
+            _contentLayout.RowCount = 1
+            _contentLayout.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 68.0F))
+            _contentLayout.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 32.0F))
+            _contentLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+            _leftStack.Margin = New Padding(0, 0, 12, 0)
+            Me.pnlSummary.Margin = New Padding(0)
+            _contentLayout.Controls.Add(_leftStack, 0, 0)
+            _contentLayout.Controls.Add(Me.pnlSummary, 1, 0)
+        End If
+        _contentLayout.ResumeLayout(True)
+        _bodyHost.AutoScrollMinSize = New Size(contentWidth, contentHeight)
+        ConfigureProductToolbarLayout(Nothing, EventArgs.Empty)
     End Sub
 
     Private Sub ApplyTheme()

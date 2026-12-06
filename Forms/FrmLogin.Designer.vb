@@ -181,7 +181,7 @@ Partial Public Class FrmLogin
         ' FrmLogin
         '
         Me.AcceptButton = Me.btnLogin
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.ClientSize = New Size(900, 660)
         Me.Controls.Add(Me.pnlRoot)
         Me.Font = UiTheme.FontBody

@@ -100,20 +100,53 @@ Form dan control menangani UI serta event. Service memvalidasi dan mengorkestras
 | Operator Aritmatika | Subtotal, PPN, dan total dihitung dari harga × kuantitas serta tarif pajak. |
 | Enum | `UserRole`, `PaymentMethod`, dan `ProductType` didefinisikan sebagai enum nyata dan dipakai aplikasi. |
 
-## Persyaratan Instalasi
+## Instalasi Windows
 
-- Windows dengan Visual Studio 2022.
+Untuk pengguna akhir, jalankan `SmartBookHubSetup-1.0.0.0.exe` dari paket rilis. Installer
+memasang aplikasi per pengguna tanpa hak Administrator dan memeriksa prasyarat sebelum melanjutkan:
+
+- Windows dengan .NET Framework 4.8 atau yang lebih baru.
+- SQL Server Express LocalDB.
+- Printer fisik atau virtual bersifat opsional untuk pencetakan.
+
+.NET Framework dapat diunduh dari [Microsoft .NET Framework 4.8](https://dotnet.microsoft.com/download/dotnet-framework/net48);
+LocalDB tersedia melalui [SQL Server Express LocalDB](https://learn.microsoft.com/sql/database-engine/configure-windows/sql-server-express-localdb).
+Installer tidak mengunduh atau memasang prasyarat secara otomatis.
+
+Saat pertama kali dijalankan, aplikasi menyiapkan database melalui mekanisme normal dan meminta
+pembuatan Administrator Awal bila database belum memiliki akun. Installer tidak membawa database
+demo, data seed, atau kredensial bawaan. Instalasi, upgrade, maupun uninstall tidak menghapus
+database LocalDB atau file pengguna di `%LOCALAPPDATA%\SmartBookHub`.
+
+Font Lora disertakan di paket aplikasi dan dimuat secara privat tanpa mengubah font Windows.
+Lisensi Lora Open Font License (`assets\fonts\OFL.txt`) terpisah dari MIT License aplikasi.
+
+## Persyaratan Pengembangan
+
+- Windows dengan Visual Studio 2022 atau .NET SDK/MSBuild yang mendukung project .NET Framework.
 - .NET Framework 4.8 Developer Pack.
-- SQL Server LocalDB dengan instance `(LocalDB)\MSSQLLocalDB`.
-- Perangkat pencetak atau printer virtual sebagai opsional untuk pencetakan PDF.
+- SQL Server LocalDB untuk menjalankan aplikasi dan pengujian database.
+- Inno Setup 6 atau 7 untuk mengompilasi installer.
 
-## Cara Menjalankan
+## Cara Menjalankan dari Source
 
 1. Buka `SmartBookHub.sln` di Visual Studio 2022.
 2. Pastikan project target framework adalah `.NET Framework 4.8`.
 3. Rebuild solution dengan konfigurasi Debug atau Release.
 4. Jalankan `F5` atau `Ctrl+F5`.
 5. Buat Administrator Awal saat database belum memiliki akun, atau login menggunakan akun yang sudah ditambahkan.
+
+## Build Installer
+
+1. Pastikan Inno Setup 6/7 sudah dipasang dari [situs resmi Inno Setup](https://jrsoftware.org/isinfo.php).
+2. Jalankan `.\build-installer.ps1` dari PowerShell di root repository.
+3. Skrip melakukan Rebuild Release, menyalin hanya allowlist runtime ke `bin\InstallerPayload`,
+   mengaudit payload, lalu mengompilasi `installer.iss`.
+4. Installer dihasilkan di `bin\InstallerOutput\SmartBookHubSetup-1.0.0.0.exe`. Folder `bin`
+   diabaikan Git; payload dan installer tidak dimasukkan ke repository.
+
+`bin\InstallerPayload` tidak berisi database, log, PDB, source, project, tests, demo seed, atau
+data LocalDB.
 
 ## Informasi Database
 
@@ -129,4 +162,5 @@ Detail pembagian kontribusi tersedia di [CONTRIBUTION.md](CONTRIBUTION.md).
 
 ## Lisensi
 
-Proyek dilisensikan di bawah [MIT License](LICENSE).
+Kode aplikasi dilisensikan di bawah [MIT License](LICENSE). Font Lora didistribusikan terpisah
+di bawah SIL Open Font License pada `assets\fonts\OFL.txt`.

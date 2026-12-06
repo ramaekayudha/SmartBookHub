@@ -152,7 +152,7 @@ Partial Public Class FrmMain
         ' lblBrand
         '
         Me.lblBrand.AutoSize = False
-        Me.lblBrand.Font = New Font("Segoe UI", 11.25F, FontStyle.Bold)
+        Me.lblBrand.Font = UiTheme.FontBrand
         Me.lblBrand.ForeColor = Color.White
         Me.lblBrand.Location = New Point(66, 8)
         Me.lblBrand.Name = "lblBrand"
@@ -162,7 +162,7 @@ Partial Public Class FrmMain
         '
         ' lblBrandSub
         '
-        Me.lblBrandSub.Font = New Font("Segoe UI", 7.75F, FontStyle.Regular)
+        Me.lblBrandSub.Font = UiTheme.FontBrandSubtitle
         Me.lblBrandSub.ForeColor = UiTheme.SidebarText
         Me.lblBrandSub.Location = New Point(68, 38)
         Me.lblBrandSub.Name = "lblBrandSub"
@@ -173,7 +173,7 @@ Partial Public Class FrmMain
         ' lblCategory
         '
         Me.lblCategory.Dock = DockStyle.Top
-        Me.lblCategory.Font = New Font("Segoe UI", 7.5F, FontStyle.Regular)
+        Me.lblCategory.Font = UiTheme.FontCategory
         Me.lblCategory.ForeColor = Color.FromArgb(148, 163, 184)
         Me.lblCategory.Name = "lblCategory"
         Me.lblCategory.Padding = New Padding(18, 0, 0, 0)
@@ -295,6 +295,7 @@ Partial Public Class FrmMain
         '
         Me.statusStrip.BackColor = UiTheme.Surface
         Me.statusStrip.Dock = DockStyle.Bottom
+        Me.statusStrip.Font = UiTheme.FontBody
         Me.statusStrip.Name = "statusStrip"
         Me.statusStrip.Size = New Size(1200, 24)
         Me.statusStrip.Items.Add(Me.lblStatusRole)
@@ -303,6 +304,7 @@ Partial Public Class FrmMain
         ' lblStatusRole
         '
         Me.lblStatusRole.Name = "lblStatusRole"
+        Me.lblStatusRole.Font = UiTheme.FontSmall
         Me.lblStatusRole.Spring = True
         Me.lblStatusRole.Text = "Peran: -"
         Me.lblStatusRole.TextAlign = ContentAlignment.MiddleLeft
@@ -310,6 +312,7 @@ Partial Public Class FrmMain
         ' lblStatusDb
         '
         Me.lblStatusDb.Name = "lblStatusDb"
+        Me.lblStatusDb.Font = UiTheme.FontSmall
         Me.lblStatusDb.Text = "Database: -"
         Me.lblStatusDb.TextAlign = ContentAlignment.MiddleRight
         '
@@ -346,7 +349,7 @@ Partial Public Class FrmMain
         '
         ' FrmMain
         '
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.BackColor = UiTheme.AppBackground
         Me.ClientSize = New Size(1200, 760)
         Me.Controls.Add(Me.pnlContent)

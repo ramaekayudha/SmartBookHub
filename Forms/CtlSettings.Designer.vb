@@ -580,7 +580,7 @@ Partial Public Class CtlSettings
         Me.lblTypographyValue.Margin = New Padding(0, 4, 0, 4)
         Me.lblTypographyValue.Name = "lblTypographyValue"
         Me.lblTypographyValue.Size = New Size(120, 17)
-        Me.lblTypographyValue.Text = "Segoe UI"
+        Me.lblTypographyValue.Text = "Lora"
         '
         ' lblIdentityCaption
         '
@@ -644,7 +644,7 @@ Partial Public Class CtlSettings
         '
         ' CtlSettings
         '
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.BackColor = UiTheme.AppBackground
         Me.Controls.Add(Me.pnlRoot)
         Me.Name = "CtlSettings"

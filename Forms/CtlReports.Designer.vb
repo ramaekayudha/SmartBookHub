@@ -457,7 +457,7 @@ Partial Public Class CtlReports
         '
         ' CtlReports
         '
-        Me.AutoScaleMode = AutoScaleMode.Font
+        Me.AutoScaleMode = AutoScaleMode.Dpi
         Me.BackColor = UiTheme.AppBackground
         Me.Controls.Add(Me.dgvReport)
         Me.Controls.Add(Me.lblReportState)
