@@ -72,6 +72,7 @@
     </Compile>
     <Compile Include="Enums\Enums.vb" />
     <Compile Include="Models\UserModel.vb" />
+    <Compile Include="Models\UserSummaryModel.vb" />
     <Compile Include="Models\CategoryModel.vb" />
     <Compile Include="Models\BookModel.vb" />
     <Compile Include="Models\EbookModel.vb" />
@@ -83,9 +84,11 @@
     <Compile Include="Models\ReportModels.vb" />
     <Compile Include="Models\DashboardStats.vb" />
     <Compile Include="Data\AppConfig.vb" />
+    <Compile Include="Data\DatabaseNamePolicy.vb" />
     <Compile Include="Data\Database.vb" />
     <Compile Include="Data\DatabaseInitializer.vb" />
     <Compile Include="Security\PasswordHasher.vb" />
+    <Compile Include="Security\PasswordPolicy.vb" />
     <Compile Include="Repositories\UserRepository.vb" />
     <Compile Include="Repositories\DashboardRepository.vb" />
     <Compile Include="Repositories\CategoryRepository.vb" />
@@ -97,6 +100,7 @@
     <Compile Include="Repositories\EbookRepository.vb" />
     <Compile Include="Repositories\CoverReferenceRepository.vb" />
     <Compile Include="Services\AuthService.vb" />
+    <Compile Include="Services\UserManagementService.vb" />
     <Compile Include="Services\DashboardService.vb" />
     <Compile Include="Services\CategoryService.vb" />
     <Compile Include="Services\BookService.vb" />
@@ -204,6 +208,12 @@
     </Compile>
     <Compile Include="Forms\CtlSettings.Designer.vb">
       <DependentUpon>CtlSettings.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CtlUserManagement.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmOperatorAccountEdit.vb">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\FrmPrintPreview.vb">
       <SubType>Form</SubType>

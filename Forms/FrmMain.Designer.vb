@@ -40,6 +40,7 @@ Partial Public Class FrmMain
     Friend WithEvents btnNavRiwayat As Button
     Friend WithEvents btnNavLaporan As Button
     Friend WithEvents btnNavPengaturan As Button
+    Friend WithEvents btnNavUsers As Button
     Friend lblStatusRole As ToolStripStatusLabel
     Friend lblStatusDb As ToolStripStatusLabel
 
@@ -103,6 +104,7 @@ Partial Public Class FrmMain
         Me.btnNavRiwayat = CreateNavButton("btnNavRiwayat", "Riwayat Transaksi", "riwayat")
         Me.btnNavLaporan = CreateNavButton("btnNavLaporan", "Laporan", "laporan")
         Me.btnNavPengaturan = CreateNavButton("btnNavPengaturan", "Pengaturan", "pengaturan")
+        Me.btnNavUsers = CreateNavButton("btnNavUsers", "Manajemen Pengguna", "pengaturan")
         Me.pnlSidebar.SuspendLayout()
         Me.pnlBrand.SuspendLayout()
         Me.pnlTop.SuspendLayout()
@@ -322,6 +324,7 @@ Partial Public Class FrmMain
         Me.flpNav.Controls.Add(Me.btnNavRiwayat)
         Me.flpNav.Controls.Add(Me.btnNavLaporan)
         Me.flpNav.Controls.Add(Me.btnNavPengaturan)
+        Me.flpNav.Controls.Add(Me.btnNavUsers)
         '
         ' pnlTop children
         '

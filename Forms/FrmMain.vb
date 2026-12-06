@@ -68,6 +68,7 @@ Partial Public Class FrmMain
         Me.btnNavRiwayat.Visible = True
         Me.btnNavLaporan.Visible = isAdmin
         Me.btnNavPengaturan.Visible = isAdmin
+        Me.btnNavUsers.Visible = isAdmin
     End Sub
 
     Private Sub UpdateStatusBar()
@@ -136,6 +137,10 @@ Partial Public Class FrmMain
             Dim settings As New CtlSettings()
             settings.Dock = DockStyle.Fill
             Me.pnlContent.Controls.Add(settings)
+        ElseIf key = "manajemen-pengguna" Then
+            Dim users As New CtlUserManagement()
+            users.Dock = DockStyle.Fill
+            Me.pnlContent.Controls.Add(users)
         Else
             Me.pnlContent.Controls.Add(CreatePlaceholder(title))
         End If
@@ -161,6 +166,8 @@ Partial Public Class FrmMain
                 Return "Laporan penjualan harian, bulanan, dan tahunan dari transaksi tersimpan, siap dicetak."
             Case "pengaturan"
                 Return "Informasi aplikasi, status sistem, dan identitas visual SMARTBOOK HUB."
+            Case "manajemen-pengguna"
+                Return "Buat akun Operator dan reset password Operator."
             Case Else
                 Return "Modul ini akan tersedia pada milestone berikutnya."
         End Select
@@ -210,7 +217,7 @@ Partial Public Class FrmMain
     End Function
 
     Private Sub SetActiveButton(active As Button)
-        Dim buttons As Button() = New Button() {Me.btnNavDashboard, Me.btnNavBuku, Me.btnNavEbook, Me.btnNavKategori, Me.btnNavPelanggan, Me.btnNavTransaksi, Me.btnNavRiwayat, Me.btnNavLaporan, Me.btnNavPengaturan}
+        Dim buttons As Button() = New Button() {Me.btnNavDashboard, Me.btnNavBuku, Me.btnNavEbook, Me.btnNavKategori, Me.btnNavPelanggan, Me.btnNavTransaksi, Me.btnNavRiwayat, Me.btnNavLaporan, Me.btnNavPengaturan, Me.btnNavUsers}
         For Each button As Button In buttons
             If button IsNot Nothing Then
                 If button Is active Then
@@ -256,6 +263,10 @@ Partial Public Class FrmMain
 
     Private Sub btnNavPengaturan_Click(sender As Object, e As EventArgs) Handles btnNavPengaturan.Click
         ShowModule("pengaturan", "Pengaturan", Me.btnNavPengaturan)
+    End Sub
+
+    Private Sub btnNavUsers_Click(sender As Object, e As EventArgs) Handles btnNavUsers.Click
+        ShowModule("manajemen-pengguna", "Manajemen Pengguna", Me.btnNavUsers)
     End Sub
 
     Private Sub btnAbout_Click(sender As Object, e As EventArgs) Handles btnAbout.Click

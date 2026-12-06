@@ -15,8 +15,6 @@ Namespace Services
     Public Class AuthService
 
         Private Const MaxUsernameLength As Integer = 50
-        Private Const MinPasswordLength As Integer = 6
-
         ' Hash dummy valid agar waktu respons untuk username tidak dikenal
         ' kurang lebih setara dengan username yang ada.
         Private Shared ReadOnly DummyHash As String = PasswordHasher.HashPassword("timing-equalizer")
@@ -65,14 +63,12 @@ Namespace Services
             If trimmedUsername.Length > MaxUsernameLength Then
                 Throw New ArgumentException("Username maksimal " & MaxUsernameLength & " karakter.", "username")
             End If
-            If String.IsNullOrEmpty(password) OrElse password.Length < MinPasswordLength Then
-                Throw New ArgumentException("Password minimal " & MinPasswordLength & " karakter.", "password")
-            End If
+            PasswordPolicy.Validate(password)
 
             Dim hash As String = PasswordHasher.HashPassword(password)
             Dim newId As Integer
             Try
-                newId = _userRepository.CreateInitialAdministratorIfNone(trimmedUsername, hash, UserRole.Administrator)
+                newId = _userRepository.CreateInitialAdministratorIfNone(trimmedUsername, hash)
             Catch ex As SqlException
                 If ex.Number = 2601 OrElse ex.Number = 2627 Then
                     Throw New InvalidOperationException("Username sudah digunakan.", ex)
