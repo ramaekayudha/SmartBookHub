@@ -132,6 +132,10 @@ Partial Public Class FrmMain
             Dim reports As New CtlReports()
             reports.Dock = DockStyle.Fill
             Me.pnlContent.Controls.Add(reports)
+        ElseIf key = "pengaturan" Then
+            Dim settings As New CtlSettings()
+            settings.Dock = DockStyle.Fill
+            Me.pnlContent.Controls.Add(settings)
         Else
             Me.pnlContent.Controls.Add(CreatePlaceholder(title))
         End If
@@ -155,6 +159,8 @@ Partial Public Class FrmMain
                 Return "Telusuri transaksi tersimpan beserta pelanggan, metode pembayaran, dan rincian item."
             Case "laporan"
                 Return "Laporan penjualan harian, bulanan, dan tahunan dari transaksi tersimpan, siap dicetak."
+            Case "pengaturan"
+                Return "Informasi aplikasi, status sistem, dan identitas visual SMARTBOOK HUB."
             Case Else
                 Return "Modul ini akan tersedia pada milestone berikutnya."
         End Select

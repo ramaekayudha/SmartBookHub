@@ -39,6 +39,8 @@
 [Ww]riting/
 
 *.md
+!/README.md
+!/CONTRIBUTION.md
 *.markdown
 *.mdown
 *.mkd

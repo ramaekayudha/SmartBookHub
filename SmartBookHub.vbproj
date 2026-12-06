@@ -9,6 +9,8 @@
     <StartupObject>SmartBookHub.Program</StartupObject>
     <RootNamespace>SmartBookHub</RootNamespace>
     <AssemblyName>SmartBookHub</AssemblyName>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
     <FileAlignment>512</FileAlignment>
     <MyType>WindowsFormsWithCustomSubMain</MyType>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
@@ -195,6 +197,12 @@
     </Compile>
     <Compile Include="Forms\CtlReports.Designer.vb">
       <DependentUpon>CtlReports.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CtlSettings.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\CtlSettings.Designer.vb">
+      <DependentUpon>CtlSettings.vb</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmPrintPreview.vb">
       <SubType>Form</SubType>
