@@ -1,6 +1,8 @@
 # SMARTBOOK HUB
 
-**Portal Manajemen dan Penjualan Buku & Ebook Berbasis Desktop (Windows Forms)**
+**Portal Manajemen dan Penjualan Buku & Ebook**
+
+Studi kasus: **E-Business** · Platform: aplikasi desktop Windows Forms.
 
 ![VB.NET](https://img.shields.io/badge/VB.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![Windows Forms](https://img.shields.io/badge/Windows%20Forms-0078D4?style=for-the-badge&logo=windows&logoColor=white)
@@ -70,6 +72,18 @@ SMARTBOOK HUB adalah aplikasi e-business desktop untuk mengelola toko buku dan e
 
 Form dan control menangani UI serta event. Service memvalidasi dan mengorkestrasi use case. Repository menjalankan SQL berparameter. Storage menyimpan cover/PDF di folder aplikasi per pengguna dan database hanya menyimpan path relatif.
 
+## Struktur Repository
+
+- `Data/`, `Models/`, `Enums/`, `Security/`: konfigurasi dan inisialisasi database, model, tipe, serta keamanan akun.
+- `Forms/`, `Helpers/`: antarmuka Windows Forms, kontrol, tema, dan utilitas UI/cetak.
+- `Services/`, `Repositories/`: aturan bisnis dan akses data.
+- `Storage/`: penyimpanan cover/PDF dan migrasi file cover lama yang masih dirujuk.
+- `assets/`: ikon, screenshot, font Lora, dan lisensinya.
+- `tests/`: harness verifikasi dan regression; `docs/`: dokumentasi proyek dan laporan audit lokal.
+- `RecoveryTool/`: utilitas pemulihan database terpisah dari aplikasi utama.
+- `SmartBookHub.sln`, `SmartBookHub.vbproj`, `installer.iss`, `build-installer.ps1`: solution, project aplikasi, dan definisi/build installer.
+- `README.md`, `SRS.md`, `SKILL.md`, `CONTRIBUTION.md`, `LICENSE`: panduan, spesifikasi, catatan proyek, kontribusi, dan lisensi.
+
 ## Modul
 
 1. Login dan sesi.
@@ -104,6 +118,8 @@ Form dan control menangani UI serta event. Service memvalidasi dan mengorkestras
 
 Untuk pengguna akhir, jalankan `SmartBookHubSetup-1.0.0.0.exe` dari paket rilis. Installer
 memasang aplikasi per pengguna tanpa hak Administrator dan memeriksa prasyarat sebelum melanjutkan:
+
+### Persyaratan Sistem
 
 - Windows dengan .NET Framework 4.8 atau yang lebih baru.
 - SQL Server Express LocalDB.
@@ -151,6 +167,29 @@ data LocalDB.
 ## Informasi Database
 
 Database SQL Server LocalDB dibuat dan diperbarui secara non-destruktif saat aplikasi dimulai. Pengguna tidak perlu menjalankan migrasi manual. File cover/PDF disimpan terpisah pada folder data aplikasi per pengguna; database menyimpan path relatif.
+
+### Penggunaan Pertama
+
+1. Pastikan SQL Server Express LocalDB tersedia, lalu pasang dan jalankan aplikasi.
+2. Pada startup, aplikasi membuat database `SmartBookHub` dan schema yang belum ada melalui initializer resmi. Aplikasi tidak mengisi data demo atau membuat akun bawaan.
+3. Jika belum ada akun, pilih **Buat Administrator Awal**, isi username, password, dan konfirmasi password. Password minimal 6 karakter.
+4. Setelah akun berhasil dibuat, masuk menggunakan akun Administrator tersebut. Wizard awal tidak ditawarkan lagi setelah akun tersedia.
+5. Administrator dapat membuat akun Operator dari menu manajemen pengguna. Operator berfokus pada transaksi dan riwayat; pengelolaan katalog, pelanggan, laporan, pengaturan, dan pengguna tersedia untuk Administrator.
+
+### Lokasi Data dan Konfigurasi
+
+- Database default: `SmartBookHub` pada `(LocalDB)\MSSQLLocalDB`, menggunakan Windows Integrated Authentication.
+- `SMARTBOOKHUB_DBNAME` dapat mengarahkan proses aplikasi ke database lain untuk verifikasi terisolasi; jangan mengaturnya untuk penggunaan normal kecuali memang memahami target database yang dipilih.
+- Storage default: `%LOCALAPPDATA%\SmartBookHub`. Cover disimpan di `Images\Covers` dan file ebook di `Documents\Ebooks`; database menyimpan path relatif, bukan salinan file.
+- `SMARTBOOKHUB_STORAGE_ROOT` menerima path absolut untuk mengisolasi storage, terutama pada pengujian.
+- Instalasi, upgrade, dan uninstall tidak menghapus database maupun file storage pengguna. Kelola backup dan file pengguna secara terpisah.
+
+## Batasan
+
+- Aplikasi ditujukan untuk Windows desktop dengan Windows Forms dan .NET Framework 4.8; bukan aplikasi web atau mobile.
+- SQL Server Express LocalDB harus tersedia pada komputer pengguna. Installer memeriksa prasyarat, tetapi tidak memasangnya otomatis.
+- Ukuran file yang diterima aplikasi dibatasi hingga 10.000.000 byte.
+- Data database dan dokumen disimpan lokal sesuai akun Windows yang menjalankan aplikasi.
 
 ## Tim Pengembang
 
