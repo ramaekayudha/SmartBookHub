@@ -182,6 +182,20 @@ Namespace Storage
             End Try
         End Function
 
+        ''' <summary>True bila file cover tersimpan ada dan path-nya aman.</summary>
+        Public Function CoverFileExists(relativePath As String) As Boolean
+            If String.IsNullOrWhiteSpace(relativePath) Then
+                Return False
+            End If
+            Try
+                Return File.Exists(ResolveCoverPath(relativePath))
+            Catch ex As Exception When TypeOf ex Is ArgumentException OrElse
+                                       TypeOf ex Is IOException OrElse
+                                       TypeOf ex Is UnauthorizedAccessException
+                Return False
+            End Try
+        End Function
+
         ''' <summary>Menghapus file cover bila ada. Mengembalikan True bila terhapus.</summary>
         Public Function DeleteCoverIfExists(relativePath As String) As Boolean
             If String.IsNullOrWhiteSpace(relativePath) Then

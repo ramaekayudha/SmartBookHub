@@ -83,16 +83,21 @@
     <Compile Include="Repositories\DashboardRepository.vb" />
     <Compile Include="Repositories\CategoryRepository.vb" />
     <Compile Include="Repositories\BookRepository.vb" />
+    <Compile Include="Repositories\EbookRepository.vb" />
     <Compile Include="Repositories\CoverReferenceRepository.vb" />
     <Compile Include="Services\AuthService.vb" />
     <Compile Include="Services\DashboardService.vb" />
     <Compile Include="Services\CategoryService.vb" />
     <Compile Include="Services\BookService.vb" />
+    <Compile Include="Services\EbookService.vb" />
     <Compile Include="Storage\CoverStorageService.vb" />
+    <Compile Include="Storage\EbookStorageService.vb" />
+    <Compile Include="Storage\StoragePathGuard.vb" />
     <Compile Include="Storage\StorageMigrationService.vb" />
     <Compile Include="Helpers\SessionContext.vb" />
     <Compile Include="Helpers\ModuleAccess.vb" />
     <Compile Include="Helpers\UiTheme.vb" />
+    <Compile Include="Helpers\Branding.vb" />
     <Compile Include="Helpers\Formatter.vb" />
     <Compile Include="Forms\FrmLogin.vb">
       <SubType>Form</SubType>
@@ -141,6 +146,30 @@
     </Compile>
     <Compile Include="Forms\FrmBookEdit.Designer.vb">
       <DependentUpon>FrmBookEdit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CtlEbooks.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\CtlEbooks.Designer.vb">
+      <DependentUpon>CtlEbooks.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmEbookEdit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmEbookEdit.Designer.vb">
+      <DependentUpon>FrmEbookEdit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmEbookDetail.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmEbookDetail.Designer.vb">
+      <DependentUpon>FrmEbookDetail.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmAbout.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmAbout.Designer.vb">
+      <DependentUpon>FrmAbout.vb</DependentUpon>
     </Compile>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />

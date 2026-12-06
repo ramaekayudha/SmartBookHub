@@ -1,4 +1,4 @@
-Option Strict On
+﻿Option Strict On
 Option Explicit On
 Option Infer On
 
@@ -19,6 +19,9 @@ Partial Public Class FrmMain
 
     Public Sub New()
         InitializeComponent()
+        Me.Icon = Branding.CreateAppIcon()
+        Me.picLogo.Image = Branding.CreateBrandMark(40, True)
+        UiTheme.StyleSecondaryButton(Me.btnAbout)
         AddHandler Me.Load, AddressOf FrmMain_Load
         AddHandler Me.FormClosed, AddressOf FrmMain_FormClosed
     End Sub
@@ -93,6 +96,7 @@ Partial Public Class FrmMain
         End If
 
         Me.lblPageTitle.Text = title
+        Me.lblPageDescription.Text = ModuleDescription(key)
         SetActiveButton(source)
         ClearContent()
 
@@ -108,10 +112,29 @@ Partial Public Class FrmMain
             Dim books As New CtlBooks()
             books.Dock = DockStyle.Fill
             Me.pnlContent.Controls.Add(books)
+        ElseIf key = "ebook" Then
+            Dim ebooks As New CtlEbooks()
+            ebooks.Dock = DockStyle.Fill
+            Me.pnlContent.Controls.Add(ebooks)
         Else
             Me.pnlContent.Controls.Add(CreatePlaceholder(title))
         End If
     End Sub
+
+    Private Shared Function ModuleDescription(key As String) As String
+        Select Case If(key, String.Empty)
+            Case "dashboard"
+                Return "Ringkasan data operasional yang dihitung langsung dari database."
+            Case "buku"
+                Return "Kelola data buku fisik: identitas, kategori, harga, stok, dan cover."
+            Case "ebook"
+                Return "Kelola ebook, file PDF, cover, serta unduhan dokumen digital."
+            Case "kategori"
+                Return "Kelola kategori yang dipakai buku dan ebook."
+            Case Else
+                Return "Modul ini akan tersedia pada milestone berikutnya."
+        End Select
+    End Function
 
     Private Sub ClearContent()
         For i As Integer = Me.pnlContent.Controls.Count - 1 To 0 Step -1
@@ -122,6 +145,7 @@ Partial Public Class FrmMain
     ''' <summary>Penolakan aman bila modul tidak diizinkan untuk role aktif.</summary>
     Private Sub ShowAccessDenied()
         Me.lblPageTitle.Text = "Akses Ditolak"
+        Me.lblPageDescription.Text = "Modul ini tidak diizinkan untuk peran Anda."
         SetActiveButton(Nothing)
         ClearContent()
 
@@ -202,6 +226,12 @@ Partial Public Class FrmMain
 
     Private Sub btnNavPengaturan_Click(sender As Object, e As EventArgs) Handles btnNavPengaturan.Click
         ShowModule("pengaturan", "Pengaturan", Me.btnNavPengaturan)
+    End Sub
+
+    Private Sub btnAbout_Click(sender As Object, e As EventArgs) Handles btnAbout.Click
+        Using dialog As New FrmAbout()
+            dialog.ShowDialog(Me)
+        End Using
     End Sub
 
     Private Sub btnLogout_Click(sender As Object, e As EventArgs) Handles btnLogout.Click

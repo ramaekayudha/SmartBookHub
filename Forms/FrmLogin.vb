@@ -1,4 +1,4 @@
-Option Strict On
+﻿Option Strict On
 Option Explicit On
 Option Infer On
 
@@ -20,6 +20,8 @@ Partial Public Class FrmLogin
     Public Sub New()
         InitializeComponent()
         _authService = New AuthService()
+        Me.Icon = Branding.CreateAppIcon()
+        Me.picLogo.Image = Branding.CreateBrandMark(48, False)
 
         UiTheme.StylePrimaryButton(Me.btnLogin)
         UiTheme.StyleSecondaryButton(Me.btnFirstRun)

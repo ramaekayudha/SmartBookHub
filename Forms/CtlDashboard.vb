@@ -1,4 +1,4 @@
-Option Strict On
+﻿Option Strict On
 Option Explicit On
 Option Infer On
 
@@ -50,11 +50,36 @@ Partial Public Class CtlDashboard
         card.Size = New Size(220, 112)
         card.Margin = New Padding(0, 0, 16, 16)
 
+        Dim iconBackground As Color
+        Dim iconForeground As Color
+        Select Case key
+            Case "ebooks", "revenue"
+                iconBackground = Color.FromArgb(228, 247, 240)
+                iconForeground = UiTheme.Success
+            Case "categories"
+                iconBackground = Color.FromArgb(252, 240, 224)
+                iconForeground = UiTheme.Warning
+            Case "customers"
+                iconBackground = Color.FromArgb(238, 236, 255)
+                iconForeground = Color.FromArgb(90, 74, 209)
+            Case Else
+                iconBackground = Color.FromArgb(232, 238, 255)
+                iconForeground = UiTheme.PrimaryAccent
+        End Select
+
+        Dim iconBox As New PictureBox()
+        iconBox.BackColor = Color.Transparent
+        iconBox.Location = New Point(172, 16)
+        iconBox.Size = New Size(32, 32)
+        iconBox.SizeMode = PictureBoxSizeMode.Zoom
+        iconBox.Image = Branding.CreateCardGlyph(If(key = "revenue", "laporan", key), iconBackground, iconForeground)
+
         Dim titleLabel As New Label()
-        titleLabel.AutoSize = True
+        titleLabel.AutoSize = False
         titleLabel.Font = UiTheme.FontLabel
         titleLabel.ForeColor = UiTheme.SecondaryText
         titleLabel.Location = New Point(16, 16)
+        titleLabel.Size = New Size(150, 22)
         titleLabel.Text = title
 
         Dim valueLabel As New Label()
@@ -64,6 +89,7 @@ Partial Public Class CtlDashboard
         valueLabel.Location = New Point(16, 46)
         valueLabel.Text = "-"
 
+        card.Controls.Add(iconBox)
         card.Controls.Add(titleLabel)
         card.Controls.Add(valueLabel)
         _valueLabels(key) = valueLabel

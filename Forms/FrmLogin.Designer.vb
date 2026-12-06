@@ -1,4 +1,4 @@
-Option Strict On
+﻿Option Strict On
 Option Explicit On
 Option Infer On
 
@@ -14,6 +14,7 @@ Partial Public Class FrmLogin
 
     Friend WithEvents pnlRoot As Panel
     Friend WithEvents pnlCard As Panel
+    Friend WithEvents picLogo As PictureBox
     Friend WithEvents lblTitle As Label
     Friend WithEvents lblSubtitle As Label
     Friend WithEvents lblUsername As Label
@@ -36,6 +37,7 @@ Partial Public Class FrmLogin
         Me.components = New System.ComponentModel.Container()
         Me.pnlRoot = New Panel()
         Me.pnlCard = New Panel()
+        Me.picLogo = New PictureBox()
         Me.lblTitle = New Label()
         Me.lblSubtitle = New Label()
         Me.lblUsername = New Label()
@@ -48,6 +50,7 @@ Partial Public Class FrmLogin
         Me.lblFooter = New Label()
         Me.pnlRoot.SuspendLayout()
         Me.pnlCard.SuspendLayout()
+        CType(Me.picLogo, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         ' pnlRoot
@@ -60,14 +63,23 @@ Partial Public Class FrmLogin
         '
         Me.pnlCard.BackColor = UiTheme.Surface
         Me.pnlCard.Name = "pnlCard"
-        Me.pnlCard.Size = New Size(420, 500)
+        Me.pnlCard.Size = New Size(420, 548)
+        '
+        ' picLogo
+        '
+        Me.picLogo.BackColor = Color.Transparent
+        Me.picLogo.Location = New Point(40, 32)
+        Me.picLogo.Name = "picLogo"
+        Me.picLogo.Size = New Size(48, 48)
+        Me.picLogo.SizeMode = PictureBoxSizeMode.Zoom
+        Me.picLogo.TabStop = False
         '
         ' lblTitle
         '
         Me.lblTitle.AutoSize = True
         Me.lblTitle.Font = UiTheme.FontTitle
         Me.lblTitle.ForeColor = UiTheme.PrimaryText
-        Me.lblTitle.Location = New Point(40, 34)
+        Me.lblTitle.Location = New Point(102, 38)
         Me.lblTitle.Text = "SMARTBOOK HUB"
         '
         ' lblSubtitle
@@ -75,22 +87,22 @@ Partial Public Class FrmLogin
         Me.lblSubtitle.AutoSize = False
         Me.lblSubtitle.Font = UiTheme.FontBody
         Me.lblSubtitle.ForeColor = UiTheme.SecondaryText
-        Me.lblSubtitle.Location = New Point(40, 76)
-        Me.lblSubtitle.Size = New Size(340, 40)
-        Me.lblSubtitle.Text = "Portal Manajemen dan Penjualan Buku dan Ebook"
+        Me.lblSubtitle.Location = New Point(40, 96)
+        Me.lblSubtitle.Size = New Size(340, 54)
+        Me.lblSubtitle.Text = "Portal Manajemen dan Penjualan Buku & Ebook Berbasis Desktop (Windows Forms)"
         '
         ' lblUsername
         '
         Me.lblUsername.AutoSize = True
         Me.lblUsername.Font = UiTheme.FontLabel
         Me.lblUsername.ForeColor = UiTheme.SecondaryText
-        Me.lblUsername.Location = New Point(40, 132)
+        Me.lblUsername.Location = New Point(40, 162)
         Me.lblUsername.Text = "Username"
         '
         ' txtUsername
         '
         Me.txtUsername.Font = UiTheme.FontBody
-        Me.txtUsername.Location = New Point(40, 156)
+        Me.txtUsername.Location = New Point(40, 186)
         Me.txtUsername.Name = "txtUsername"
         Me.txtUsername.Size = New Size(340, 27)
         '
@@ -99,20 +111,20 @@ Partial Public Class FrmLogin
         Me.lblPassword.AutoSize = True
         Me.lblPassword.Font = UiTheme.FontLabel
         Me.lblPassword.ForeColor = UiTheme.SecondaryText
-        Me.lblPassword.Location = New Point(40, 200)
+        Me.lblPassword.Location = New Point(40, 228)
         Me.lblPassword.Text = "Password"
         '
         ' txtPassword
         '
         Me.txtPassword.Font = UiTheme.FontBody
-        Me.txtPassword.Location = New Point(40, 224)
+        Me.txtPassword.Location = New Point(40, 252)
         Me.txtPassword.Name = "txtPassword"
         Me.txtPassword.Size = New Size(340, 27)
         Me.txtPassword.UseSystemPasswordChar = True
         '
         ' btnLogin
         '
-        Me.btnLogin.Location = New Point(40, 276)
+        Me.btnLogin.Location = New Point(40, 302)
         Me.btnLogin.Name = "btnLogin"
         Me.btnLogin.Size = New Size(340, 44)
         Me.btnLogin.Text = "MASUK"
@@ -121,7 +133,7 @@ Partial Public Class FrmLogin
         '
         Me.btnFirstRun.Cursor = Cursors.Hand
         Me.btnFirstRun.FlatStyle = FlatStyle.Flat
-        Me.btnFirstRun.Location = New Point(40, 332)
+        Me.btnFirstRun.Location = New Point(40, 356)
         Me.btnFirstRun.Name = "btnFirstRun"
         Me.btnFirstRun.Size = New Size(340, 38)
         Me.btnFirstRun.Text = "Buat Administrator Awal"
@@ -132,7 +144,7 @@ Partial Public Class FrmLogin
         Me.lblStatus.AutoSize = False
         Me.lblStatus.Font = UiTheme.FontSmall
         Me.lblStatus.ForeColor = UiTheme.Danger
-        Me.lblStatus.Location = New Point(40, 380)
+        Me.lblStatus.Location = New Point(40, 402)
         Me.lblStatus.Name = "lblStatus"
         Me.lblStatus.Size = New Size(340, 40)
         Me.lblStatus.Text = ""
@@ -142,14 +154,15 @@ Partial Public Class FrmLogin
         Me.lblFooter.AutoSize = False
         Me.lblFooter.Font = UiTheme.FontSmall
         Me.lblFooter.ForeColor = UiTheme.SecondaryText
-        Me.lblFooter.Location = New Point(40, 448)
+        Me.lblFooter.Location = New Point(40, 498)
         Me.lblFooter.Name = "lblFooter"
-        Me.lblFooter.Size = New Size(340, 22)
-        Me.lblFooter.Text = "(c) 2026 SMARTBOOK HUB"
+        Me.lblFooter.Size = New Size(340, 38)
+        Me.lblFooter.Text = "(c) 2026 SMARTBOOK HUB" & Environment.NewLine & "E-Business - UTS Pemrograman Visual IF103"
         Me.lblFooter.TextAlign = ContentAlignment.MiddleCenter
         '
         ' pnlCard
         '
+        Me.pnlCard.Controls.Add(Me.picLogo)
         Me.pnlCard.Controls.Add(Me.lblTitle)
         Me.pnlCard.Controls.Add(Me.lblSubtitle)
         Me.pnlCard.Controls.Add(Me.lblUsername)
@@ -169,15 +182,16 @@ Partial Public Class FrmLogin
         '
         Me.AcceptButton = Me.btnLogin
         Me.AutoScaleMode = AutoScaleMode.Font
-        Me.ClientSize = New Size(900, 600)
+        Me.ClientSize = New Size(900, 660)
         Me.Controls.Add(Me.pnlRoot)
         Me.Font = UiTheme.FontBody
-        Me.MinimumSize = New Size(780, 540)
+        Me.MinimumSize = New Size(780, 600)
         Me.Name = "FrmLogin"
         Me.StartPosition = FormStartPosition.CenterScreen
         Me.Text = "SMARTBOOK HUB - Login"
         Me.pnlRoot.ResumeLayout(False)
         Me.pnlCard.ResumeLayout(False)
+        CType(Me.picLogo, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
     End Sub
 End Class
