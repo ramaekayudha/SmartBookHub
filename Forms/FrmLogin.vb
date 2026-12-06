@@ -20,7 +20,7 @@ Partial Public Class FrmLogin
     Public Sub New()
         InitializeComponent()
         _authService = New AuthService()
-        Me.Icon = Branding.CreateAppIcon()
+        Me.Icon = Branding.GetSharedAppIcon()
         Me.picLogo.Image = Branding.CreateBrandMark(48, False)
 
         UiTheme.StylePrimaryButton(Me.btnLogin)

@@ -25,6 +25,7 @@ Public Class CtlHistory
     Private _currentItem As TransactionHistoryModel
     Private _currentDetails As List(Of TransactionHistoryDetailModel)
     Private _currentTotals As CartTotalsModel
+    Private _appliedFilter As New HistoryFilterSnapshot(String.Empty, Nothing, Nothing)
 
     Public Sub New()
         InitializeComponent()
@@ -71,16 +72,13 @@ Public Class CtlHistory
         Try
             SetBusy(True)
 
-            Dim fromDate As DateTime? = Nothing
-            If Me.dtpFrom.Checked Then
-                fromDate = Me.dtpFrom.Value.Date
-            End If
-            Dim toDate As DateTime? = Nothing
-            If Me.dtpTo.Checked Then
-                toDate = Me.dtpTo.Value.Date
-            End If
+            Dim filter As HistoryFilterSnapshot = CurrentFilterSnapshot()
 
-            _items = _service.GetHistory(Me.txtSearch.Text, fromDate, toDate)
+            Dim items As List(Of TransactionHistoryModel) =
+                _service.GetHistory(filter.Keyword, filter.FromDate, filter.ToDate)
+
+            _items = items
+            _appliedFilter = filter
             FillHistory()
         Catch ex As UnauthorizedAccessException
             _items = New List(Of TransactionHistoryModel)()
@@ -99,6 +97,22 @@ Public Class CtlHistory
             SetBusy(False)
         End Try
     End Sub
+
+    ''' <summary>
+    ''' Snapshot kontrol filter saat ini; baru dianggap "diterapkan" setelah
+    ''' pemuatan data berhasil.
+    ''' </summary>
+    Private Function CurrentFilterSnapshot() As HistoryFilterSnapshot
+        Dim fromDate As DateTime? = Nothing
+        If Me.dtpFrom.Checked Then
+            fromDate = Me.dtpFrom.Value.Date
+        End If
+        Dim toDate As DateTime? = Nothing
+        If Me.dtpTo.Checked Then
+            toDate = Me.dtpTo.Value.Date
+        End If
+        Return New HistoryFilterSnapshot(Me.txtSearch.Text, fromDate, toDate)
+    End Function
 
     Private Sub FillHistory()
         _suspendSelection = True
@@ -130,7 +144,7 @@ Public Class CtlHistory
     End Sub
 
     Private Function EmptyStateText() As String
-        If Me.txtSearch.Text.Trim().Length > 0 OrElse Me.dtpFrom.Checked OrElse Me.dtpTo.Checked Then
+        If _appliedFilter.IsFiltered Then
             Return "Tidak ada transaksi yang cocok dengan filter."
         End If
         Return "Belum ada transaksi tersimpan."
@@ -285,21 +299,7 @@ Public Class CtlHistory
     End Sub
 
     Private Function FilterDescription() As String
-        Dim parts As New List(Of String)()
-        Dim term As String = Me.txtSearch.Text.Trim()
-        If term.Length > 0 Then
-            parts.Add("Kata kunci: " & term)
-        End If
-        If Me.dtpFrom.Checked Then
-            parts.Add("Dari: " & Formatter.TanggalSaja(Me.dtpFrom.Value))
-        End If
-        If Me.dtpTo.Checked Then
-            parts.Add("Sampai: " & Formatter.TanggalSaja(Me.dtpTo.Value))
-        End If
-        If parts.Count = 0 Then
-            Return "Semua transaksi tersimpan"
-        End If
-        Return String.Join("  |  ", parts)
+        Return _appliedFilter.Describe()
     End Function
 
 End Class

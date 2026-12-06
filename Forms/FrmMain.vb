@@ -19,7 +19,7 @@ Partial Public Class FrmMain
 
     Public Sub New()
         InitializeComponent()
-        Me.Icon = Branding.CreateAppIcon()
+        Me.Icon = Branding.GetSharedAppIcon()
         Me.picLogo.Image = Branding.CreateBrandMark(40, True)
         UiTheme.StyleSecondaryButton(Me.btnAbout)
         AddHandler Me.Load, AddressOf FrmMain_Load

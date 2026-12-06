@@ -12,7 +12,7 @@ Imports SmartBookHub.Helpers
             InitializeComponent()
             UiTheme.StyleSecondaryButton(Me.btnClose)
             Me.picLogo.Image = Branding.CreateBrandMark(72, False)
-            Me.Icon = Branding.CreateAppIcon()
+            Me.Icon = Branding.GetSharedAppIcon()
             FormatTeamRows()
         End Sub
 

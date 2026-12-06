@@ -31,7 +31,7 @@ Public Class FrmPrintPreview
         _document = document
         Me.lblPreviewTitle.Text = "Pratinjau Cetak — " & documentTitle
         Me.Text = "Pratinjau Cetak - " & documentTitle
-        Me.Icon = Branding.CreateAppIcon()
+        Me.Icon = Branding.GetSharedAppIcon()
 
         UiTheme.StylePrimaryButton(Me.btnPrint)
         UiTheme.StyleSecondaryButton(Me.btnPageSetup)

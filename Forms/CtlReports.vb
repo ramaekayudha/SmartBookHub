@@ -104,6 +104,8 @@ Public Class CtlReports
             ShowState("Anda tidak memiliki akses ke modul laporan.", UiTheme.Danger)
             DisableControls()
         Catch ex As ArgumentException
+            ClearReport()
+            ShowState("Periode laporan tidak valid. Pilih periode lain lalu tekan Tampilkan.", UiTheme.Warning)
             MessageBox.Show(Me, ex.Message, "Laporan Tidak Valid", MessageBoxButtons.OK, MessageBoxIcon.Warning)
         Catch ex As Exception
             ClearReport()
@@ -198,11 +200,33 @@ Public Class CtlReports
         LoadReport()
     End Sub
 
+    ''' <summary>
+    ''' True bila ringkasan yang dipegang benar-benar milik jenis dan periode
+    ''' yang sedang dipilih pada kontrol.
+    ''' </summary>
+    Private Function SummaryMatchesSelection() As Boolean
+        If _summary Is Nothing OrElse _summary.Period Is Nothing Then
+            Return False
+        End If
+
+        Dim selected As ReportPeriod = ReportService.BuildPeriod(SelectedKind, Me.dtpAnchor.Value)
+        Return _summary.Period.Kind = selected.Kind AndAlso
+               _summary.Period.StartDate = selected.StartDate AndAlso
+               _summary.Period.EndDateExclusive = selected.EndDateExclusive
+    End Function
+
     Private Sub btnPrint_Click(sender As Object, e As EventArgs) Handles btnPrint.Click
-        If _summary Is Nothing Then
-            MessageBox.Show(Me, "Tampilkan laporan terlebih dahulu sebelum mencetak.", "Cetak Laporan",
-                            MessageBoxButtons.OK, MessageBoxIcon.Information)
-            Return
+        If Not SummaryMatchesSelection() Then
+            LoadReport()
+            If Not Me.btnPrint.Enabled Then
+                Return
+            End If
+            If Not SummaryMatchesSelection() Then
+                MessageBox.Show(Me, "Laporan untuk periode yang dipilih belum berhasil dimuat. " &
+                                    "Tekan ""Tampilkan"" lalu coba cetak lagi.", "Cetak Laporan",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Return
+            End If
         End If
 
         Dim model As PrintDocumentModel = PrintModelFactory.CreateReport(_summary, DateTime.Now)

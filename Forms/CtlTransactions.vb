@@ -22,6 +22,11 @@ Public Class CtlTransactions
     Private _products As New List(Of CartItemModel)()
     Private _cart As New List(Of CartItemModel)()
     Private _customers As New List(Of CustomerModel)()
+    Private _checkoutAllowed As Boolean
+    Private _cartTotalsValid As Boolean = True
+
+    ''' <summary>Seam pengujian: mengganti refresh produk pasca-checkout.</summary>
+    Private Shared _checkoutRefreshOverride As Action
 
     Public Sub New()
         InitializeComponent()
@@ -75,8 +80,9 @@ Public Class CtlTransactions
         Try
             LoadProducts()
             LoadCustomers()
+            _checkoutAllowed = True
             Me.btnAddToCart.Enabled = True
-            Me.btnCheckout.Enabled = True
+            SetCartTotalsValid(True)
             UpdateCartState()
         Catch ex As UnauthorizedAccessException
             ShowState("Anda tidak memiliki akses ke modul transaksi.", UiTheme.Danger)
@@ -88,10 +94,11 @@ Public Class CtlTransactions
     End Sub
 
     Private Sub DisableOperations()
+        _checkoutAllowed = False
         Me.btnAddToCart.Enabled = False
-        Me.btnCheckout.Enabled = False
         Me.btnReload.Enabled = False
         Me.btnProductSearch.Enabled = False
+        UpdateCheckoutButtonState()
     End Sub
 
     Private Sub LoadProducts()
@@ -324,6 +331,11 @@ Public Class CtlTransactions
                             MessageBoxButtons.OK, MessageBoxIcon.Information)
             Return
         End If
+        If Not _cartTotalsValid Then
+            MessageBox.Show(Me, "Ringkasan keranjang tidak valid. Perbaiki item keranjang lalu coba lagi.", "Keranjang",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Return
+        End If
         If Me.cboPayment.SelectedIndex < 0 Then
             MessageBox.Show(Me, "Pilih metode pembayaran terlebih dahulu.", "Pembayaran",
                             MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -338,6 +350,9 @@ Public Class CtlTransactions
         Try
             totals = _service.CalculateTotals(_cart)
         Catch ex As Exception
+            SetSummaryUnavailable()
+            ShowState("Total keranjang tidak dapat dihitung. Periksa item lalu coba lagi.", UiTheme.Danger)
+            SetCartTotalsValid(False)
             MessageBox.Show(Me, ex.Message, "Keranjang", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Return
         End Try
@@ -361,42 +376,72 @@ Public Class CtlTransactions
             End If
 
             Me.UseWaitCursor = True
-            Dim saved As TransactionModel = _service.Checkout(customerId, payment, _cart)
 
-            MessageBox.Show(
-                Me,
-                "Transaksi berhasil disimpan." & Environment.NewLine &
-                "Nomor transaksi: " & FormatTransactionNumber(saved.TransactionID) & Environment.NewLine &
-                "Total: " & Formatter.Rupiah(saved.TotalAmount),
-                "Pembayaran Berhasil",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information)
+            Dim saved As TransactionModel
+            Try
+                saved = _service.Checkout(customerId, payment, _cart)
+            Catch ex As InvalidOperationException
+                MessageBox.Show(Me, ex.Message, "Checkout Tidak Dapat Diproses", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Return
+            Catch ex As ArgumentException
+                MessageBox.Show(Me, ex.Message, "Checkout Tidak Dapat Diproses", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Return
+            Catch ex As UnauthorizedAccessException
+                MessageBox.Show(Me, "Anda tidak memiliki akses untuk melakukan transaksi.", "Akses Ditolak",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Return
+            Catch ex As Exception
+                MessageBox.Show(Me, "Transaksi gagal disimpan. Periksa koneksi database lalu coba lagi.", "Kesalahan",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Return
+            End Try
 
-            _cart.Clear()
-            FillCart()
-            UpdateCartState()
-            SetSummaryValues(0D, 0D, 0D)
-            Me.cboCustomer.SelectedIndex = 0
-            LoadProducts()
-        Catch ex As InvalidOperationException
-            MessageBox.Show(Me, ex.Message, "Checkout Tidak Dapat Diproses", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-        Catch ex As ArgumentException
-            MessageBox.Show(Me, ex.Message, "Checkout Tidak Dapat Diproses", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-        Catch ex As UnauthorizedAccessException
-            MessageBox.Show(Me, "Anda tidak memiliki akses untuk melakukan transaksi.", "Akses Ditolak",
-                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
-        Catch ex As Exception
-            MessageBox.Show(Me, "Transaksi gagal disimpan. Periksa koneksi database lalu coba lagi.", "Kesalahan",
-                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ResetUiAfterSuccessfulCheckout()
+
+            MessageBox.Show(Me, CheckoutCompletion.SuccessMessage(saved), "Pembayaran Berhasil",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information)
+
+            Dim refreshSucceeded As Boolean = CheckoutCompletion.TryRefresh(AddressOf RefreshProductsAfterCheckout)
+            If Not refreshSucceeded Then
+                MessageBox.Show(Me, CheckoutCompletion.RefreshFailureMessage, "Peringatan",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                ShowState("Transaksi tersimpan, tetapi daftar produk gagal dimuat ulang. " &
+                          "Klik ""Muat Ulang"" untuk mencoba lagi.", UiTheme.Warning)
+            End If
         Finally
             Me.UseWaitCursor = False
-            Me.btnCheckout.Enabled = True
+            UpdateCheckoutButtonState()
         End Try
     End Sub
 
-    Private Shared Function FormatTransactionNumber(transactionId As Integer) As String
-        Return "TRX-" & transactionId.ToString("D6")
-    End Function
+    ''' <summary>
+    ''' Membersihkan tampilan setelah transaksi terkonfirmasi tersimpan.
+    ''' Kegagalan UI di tahap ini tidak boleh dilaporkan sebagai transaksi gagal.
+    ''' </summary>
+    Private Sub ResetUiAfterSuccessfulCheckout()
+        Try
+            _cart.Clear()
+            FillCart()
+            SetSummaryValues(0D, 0D, 0D)
+            SetCartTotalsValid(True)
+            UpdateCartState()
+            If Me.cboCustomer.Items.Count > 0 Then
+                Me.cboCustomer.SelectedIndex = 0
+            End If
+        Catch ex As Exception
+        End Try
+    End Sub
+
+    Private Sub RefreshProductsAfterCheckout()
+        If _checkoutRefreshOverride IsNot Nothing Then
+            _checkoutRefreshOverride()
+            Return
+        End If
+        If CheckoutCompletion.IsRefreshFailureInjected() Then
+            Throw New InvalidOperationException("Simulasi kegagalan pemuatan ulang daftar produk (H1).")
+        End If
+        LoadProducts()
+    End Sub
 
     Private Sub FillCart()
         Me.dgvCart.Rows.Clear()
@@ -419,17 +464,21 @@ Public Class CtlTransactions
     Private Sub UpdateSummaryForCart()
         If _cart.Count = 0 Then
             SetSummaryValues(0D, 0D, 0D)
+            SetCartTotalsValid(True)
             Return
         End If
         Try
             UpdateSummary(_service.CalculateTotals(_cart))
         Catch ex As Exception
-            SetSummaryValues(0D, 0D, 0D)
+            SetSummaryUnavailable()
+            ShowState("Total keranjang tidak dapat dihitung. Periksa item keranjang lalu coba lagi.", UiTheme.Danger)
+            SetCartTotalsValid(False)
         End Try
     End Sub
 
     Private Sub UpdateSummary(totals As CartTotalsModel)
         SetSummaryValues(totals.Subtotal, totals.Tax, totals.Total)
+        SetCartTotalsValid(True)
     End Sub
 
     Private Sub SetSummaryValues(subtotal As Decimal, tax As Decimal, total As Decimal)
@@ -438,11 +487,33 @@ Public Class CtlTransactions
         Me.lblTotalValue.Text = Formatter.Rupiah(total)
     End Sub
 
+    ''' <summary>
+    ''' Kondisi gagal dihitung: jangan tampilkan angka nol yang tampak valid,
+    ''' dan blokir checkout sampai ringkasan berhasil dihitung kembali.
+    ''' </summary>
+    Private Sub SetSummaryUnavailable()
+        Me.lblSubtotalValue.Text = "—"
+        Me.lblTaxValue.Text = "—"
+        Me.lblTotalValue.Text = "—"
+    End Sub
+
+    Private Sub SetCartTotalsValid(valid As Boolean)
+        _cartTotalsValid = valid
+        If valid AndAlso _cart.Count > 0 Then
+            Me.lblCartState.Visible = False
+        End If
+        UpdateCheckoutButtonState()
+    End Sub
+
+    Private Sub UpdateCheckoutButtonState()
+        Me.btnCheckout.Enabled = _checkoutAllowed AndAlso _cartTotalsValid
+    End Sub
+
     Private Sub UpdateCartState()
         If _cart.Count = 0 Then
             ShowState("Keranjang kosong. Pilih produk di atas lalu klik ""Tambah ke Keranjang"".",
                       UiTheme.SecondaryText)
-        Else
+        ElseIf _cartTotalsValid Then
             Me.lblCartState.Visible = False
         End If
     End Sub

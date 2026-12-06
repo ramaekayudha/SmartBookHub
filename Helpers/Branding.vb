@@ -19,6 +19,9 @@ Namespace Helpers
         Private Shared Function DestroyIcon(handle As IntPtr) As Boolean
         End Function
 
+        Private Shared ReadOnly SharedIconSync As New Object()
+        Private Shared _sharedAppIcon As Icon
+
         Private Sub New()
         End Sub
 
@@ -101,6 +104,20 @@ Namespace Helpers
                     DestroyIcon(handle)
                 End Try
             End Using
+        End Function
+
+        ''' <summary>
+        ''' Ikon jendela bersama untuk seluruh form. Ikon dimiliki Branding
+        ''' selama proses aplikasi hidup dan tidak boleh di-dispose oleh form,
+        ''' sehingga tidak ada dispose ganda atau ikon dipakai setelah dispose.
+        ''' </summary>
+        Public Shared Function GetSharedAppIcon() As Icon
+            SyncLock SharedIconSync
+                If _sharedAppIcon Is Nothing Then
+                    _sharedAppIcon = CreateAppIcon()
+                End If
+                Return _sharedAppIcon
+            End SyncLock
         End Function
 
         ''' <summary>Ikon navigasi sederhana 18x18 dengan label teks tetap.</summary>

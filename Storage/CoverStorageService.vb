@@ -21,6 +21,8 @@ Namespace Storage
         Public Const RelativeCoverFolder As String = "Images/Covers"
         Public Const FileNamePrefix As String = "BOOK_"
         Public Const StorageFolderName As String = "SmartBookHub"
+        Public Const StorageRootEnvironmentVariable As String = "SMARTBOOKHUB_STORAGE_ROOT"
+        Private Const MaxStorageRootLength As Integer = 240
 
         Private Shared ReadOnly AllowedExtensions As String() = {".jpg", ".jpeg", ".png"}
 
@@ -44,10 +46,34 @@ Namespace Storage
         End Sub
 
         ''' <summary>
-        ''' Root data aplikasi per pengguna Windows saat ini.
+        ''' Root data aplikasi per pengguna Windows saat ini. Nilai environment
+        ''' SMARTBOOKHUB_STORAGE_ROOT (path absolut) dapat memisahkan storage
+        ''' demo dari data normal; nilai relatif/tidak valid selalu ditolak.
         ''' Tidak pernah memakai folder executable atau working directory.
         ''' </summary>
         Public Shared Function GetDefaultStorageRoot() As String
+            Dim configured As String = Environment.GetEnvironmentVariable(StorageRootEnvironmentVariable)
+            If Not String.IsNullOrWhiteSpace(configured) Then
+                Dim trimmed As String = configured.Trim()
+                If Not Path.IsPathRooted(trimmed) Then
+                    Throw New InvalidOperationException(
+                        StorageRootEnvironmentVariable & " harus berupa path folder absolut.")
+                End If
+                If trimmed.Length > MaxStorageRootLength Then
+                    Throw New InvalidOperationException(
+                        StorageRootEnvironmentVariable & " terlalu panjang (maksimal " &
+                        MaxStorageRootLength & " karakter).")
+                End If
+                Try
+                    Return Path.GetFullPath(trimmed)
+                Catch ex As Exception When TypeOf ex Is ArgumentException OrElse
+                                           TypeOf ex Is NotSupportedException OrElse
+                                           TypeOf ex Is PathTooLongException
+                    Throw New InvalidOperationException(
+                        StorageRootEnvironmentVariable & " bukan path folder yang valid.", ex)
+                End Try
+            End If
+
             Dim localAppData As String =
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)
             If String.IsNullOrWhiteSpace(localAppData) Then

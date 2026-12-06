@@ -111,6 +111,8 @@
     <Compile Include="Helpers\UiTheme.vb" />
     <Compile Include="Helpers\Branding.vb" />
     <Compile Include="Helpers\Formatter.vb" />
+    <Compile Include="Helpers\CheckoutCompletion.vb" />
+    <Compile Include="Helpers\HistoryFilterSnapshot.vb" />
     <Compile Include="Helpers\Printing\PrintModels.vb" />
     <Compile Include="Helpers\Printing\PrintModelFactory.vb" />
     <Compile Include="Helpers\Printing\PrintLayoutEngine.vb" />
