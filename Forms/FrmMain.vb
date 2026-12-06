@@ -116,6 +116,10 @@ Partial Public Class FrmMain
             Dim ebooks As New CtlEbooks()
             ebooks.Dock = DockStyle.Fill
             Me.pnlContent.Controls.Add(ebooks)
+        ElseIf key = "pelanggan" Then
+            Dim customers As New CtlCustomers()
+            customers.Dock = DockStyle.Fill
+            Me.pnlContent.Controls.Add(customers)
         Else
             Me.pnlContent.Controls.Add(CreatePlaceholder(title))
         End If
@@ -131,6 +135,8 @@ Partial Public Class FrmMain
                 Return "Kelola ebook, file PDF, cover, serta unduhan dokumen digital."
             Case "kategori"
                 Return "Kelola kategori yang dipakai buku dan ebook."
+            Case "pelanggan"
+                Return "Kelola data pelanggan: nama, nomor telepon, email, dan alamat."
             Case Else
                 Return "Modul ini akan tersedia pada milestone berikutnya."
         End Select

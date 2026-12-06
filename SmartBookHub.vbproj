@@ -83,12 +83,14 @@
     <Compile Include="Repositories\DashboardRepository.vb" />
     <Compile Include="Repositories\CategoryRepository.vb" />
     <Compile Include="Repositories\BookRepository.vb" />
+    <Compile Include="Repositories\CustomerRepository.vb" />
     <Compile Include="Repositories\EbookRepository.vb" />
     <Compile Include="Repositories\CoverReferenceRepository.vb" />
     <Compile Include="Services\AuthService.vb" />
     <Compile Include="Services\DashboardService.vb" />
     <Compile Include="Services\CategoryService.vb" />
     <Compile Include="Services\BookService.vb" />
+    <Compile Include="Services\CustomerService.vb" />
     <Compile Include="Services\EbookService.vb" />
     <Compile Include="Storage\CoverStorageService.vb" />
     <Compile Include="Storage\EbookStorageService.vb" />
@@ -146,6 +148,18 @@
     </Compile>
     <Compile Include="Forms\FrmBookEdit.Designer.vb">
       <DependentUpon>FrmBookEdit.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CtlCustomers.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\CtlCustomers.Designer.vb">
+      <DependentUpon>CtlCustomers.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmCustomerEdit.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmCustomerEdit.Designer.vb">
+      <DependentUpon>FrmCustomerEdit.vb</DependentUpon>
     </Compile>
     <Compile Include="Forms\CtlEbooks.vb">
       <SubType>UserControl</SubType>
