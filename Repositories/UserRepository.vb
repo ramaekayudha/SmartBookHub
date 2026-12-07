@@ -74,6 +74,12 @@ Namespace Repositories
             Return user
         End Function
 
+        ''' <summary>
+        ''' Insert pengguna generik. Alur produksi tidak memakainya (Operator memakai
+        ''' CreateOperator dan Administrator Awal memakai CreateInitialAdministratorIfNone),
+        ''' tetapi dipertahankan sebagai primitif repository bagi harness regresi milestone
+        ''' dan seeder demo yang membuat akun dengan role tertentu.
+        ''' </summary>
         Public Function CreateUser(username As String, passwordHash As String, role As UserRole) As Integer
             Const sql As String =
                 "INSERT INTO dbo.Users (Username, Password, Role) VALUES (@Username, @Password, @Role); " &
