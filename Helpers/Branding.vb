@@ -163,6 +163,11 @@ Namespace Helpers
                 Case "pelanggan"
                     graphics.DrawEllipse(pen, 6F, 2.5F, 6F, 6F)
                     graphics.DrawArc(pen, 3F, 10F, 12F, 9F, 190, 160)
+                Case "pengguna"
+                    graphics.DrawEllipse(pen, 9.5F, 2.5F, 4.5F, 4.5F)
+                    graphics.DrawArc(pen, 8F, 9F, 8.5F, 7F, 190, 150)
+                    graphics.DrawEllipse(pen, 3F, 3.5F, 5F, 5F)
+                    graphics.DrawArc(pen, 0.5F, 10.5F, 9.5F, 7.5F, 190, 160)
                 Case "transaksi"
                     graphics.DrawLines(pen, New PointF() {
                         New PointF(2F, 3F), New PointF(4.5F, 3F), New PointF(6.5F, 12F), New PointF(14F, 12F)})

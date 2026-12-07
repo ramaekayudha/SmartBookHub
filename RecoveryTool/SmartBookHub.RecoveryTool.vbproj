@@ -40,9 +40,6 @@
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data" />
-    <Reference Include="SmartBookHub">
-      <HintPath>..\bin\$(Configuration)\SmartBookHub.exe</HintPath>
-    </Reference>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SmartBookHub.vbproj">

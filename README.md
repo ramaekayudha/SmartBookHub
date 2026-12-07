@@ -51,6 +51,7 @@ SMARTBOOK HUB adalah aplikasi e-business desktop untuk mengelola toko buku dan e
 - Membuat transaksi dan melihat riwayat transaksi.
 - Menjalankan laporan harian, bulanan, tahunan, dan pencetakan.
 - Membuka halaman Pengaturan berisi informasi aplikasi dan status sistem.
+- Membuat akun Operator dan mereset password Operator dari halaman Manajemen Pengguna.
 - Membuka dialog Tentang.
 
 ## Fitur Operator
@@ -78,11 +79,11 @@ Form dan control menangani UI serta event. Service memvalidasi dan mengorkestras
 - `Forms/`, `Helpers/`: antarmuka Windows Forms, kontrol, tema, dan utilitas UI/cetak.
 - `Services/`, `Repositories/`: aturan bisnis dan akses data.
 - `Storage/`: penyimpanan cover/PDF dan migrasi file cover lama yang masih dirujuk.
-- `assets/`: ikon, screenshot, font Lora, dan lisensinya.
-- `tests/`: harness verifikasi dan regression; `docs/`: dokumentasi proyek dan laporan audit lokal.
-- `RecoveryTool/`: utilitas pemulihan database terpisah dari aplikasi utama.
+- `assets/`: ikon, screenshot publik, font Lora, dan lisensinya.
+- `RecoveryTool/`: utilitas konsol pemulihan password Administrator, dipisah dari aplikasi utama.
+- `Program.vb`, `AssemblyInfo.vb`: titik masuk aplikasi dan metadata assembly.
 - `SmartBookHub.sln`, `SmartBookHub.vbproj`, `installer.iss`, `build-installer.ps1`: solution, project aplikasi, dan definisi/build installer.
-- `README.md`, `SRS.md`, `SKILL.md`, `CONTRIBUTION.md`, `LICENSE`: panduan, spesifikasi, catatan proyek, kontribusi, dan lisensi.
+- `README.md`, `CONTRIBUTION.md`, `LICENSE`: panduan, catatan kontribusi, dan lisensi.
 
 ## Modul
 
@@ -96,7 +97,33 @@ Form dan control menangani UI serta event. Service memvalidasi dan mengorkestras
 8. Riwayat transaksi.
 9. Laporan dan pratinjau cetak.
 10. Pengaturan.
-11. Tentang.
+11. Manajemen Pengguna.
+12. Tentang.
+
+## Manajemen Pengguna
+
+Halaman **Manajemen Pengguna** hanya tersedia untuk role Administrator. Operator tidak melihat
+maupun dapat membuka modul ini, baik melalui navigasi maupun pemanggilan langsung; setiap
+operasi di layer service menolak akses tanpa role Administrator.
+
+Fungsi yang tersedia:
+
+- Melihat daftar akun (ID, username, dan role) beserta ringkasan jumlah Administrator dan
+  Operator. Status aktif/nonaktif dan tanggal pembuatan memang tidak tersedia pada skema, dan
+  halaman ini menyatakannya secara eksplisit.
+- Membuat akun Operator baru (username dan password beserta konfirmasi).
+- Mereset password akun Operator.
+
+Kebijakan password mengikuti aturan aplikasi: panjang minimal 6 karakter dan konfirmasi harus
+sama. Password disimpan sebagai hash PBKDF2 dan tidak pernah ditampilkan atau dicatat.
+
+Batasan yang disengaja pada versi ini:
+
+- Tidak ada fitur hapus akun atau nonaktifkan akun.
+- Akun Administrator tidak dapat dibuat dari halaman ini; Administrator Awal dibuat melalui
+  wizard pada penggunaan pertama saat database masih kosong.
+- Password Administrator tidak dapat diubah atau direset dari aplikasi. Gunakan utilitas
+  pemulihan berikut bila Administrator kehilangan akses.
 
 ## Pemetaan Kriteria UTS Pemrograman Visual
 
@@ -105,10 +132,10 @@ Form dan control menangani UI serta event. Service memvalidasi dan mengorkestras
 | Common Controls | `Label`, `TextBox`, `ComboBox`, `Button`, `PictureBox`, `DataGridView`, `DateTimePicker`, dan `RichTextBox` digunakan pada form, katalog, transaksi, dan laporan. |
 | Container Controls | `Panel`, `TableLayoutPanel`, `FlowLayoutPanel`, `GroupBox`, `TabControl`, `MenuStrip`, dan `StatusStrip` membentuk shell dan halaman. |
 | Button Event | Handler tombol tersedia untuk login, tambah/ubah/hapus, cari, upload, bayar, cetak, refresh, dan logout. |
-| Menu Event | Navigasi sidebar membuka Dashboard, Buku, Ebook, Kategori, Pelanggan, Transaksi, Riwayat, Laporan, dan Pengaturan. |
+| Menu Event | Navigasi sidebar membuka Dashboard, Buku, Ebook, Kategori, Pelanggan, Transaksi, Riwayat, Laporan, Pengaturan, dan Manajemen Pengguna (dua modul terakhir hanya untuk Administrator). |
 | MessageBox | Validasi, konfirmasi hapus/logout/pembayaran, kesalahan operasional, dan informasi hasil ditampilkan lewat `MessageBox`. |
 | Form | Form login, shell utama, dialog data, detail, pembayaran, Tentang, dan pratinjau cetak merupakan `Form`. |
-| Custom Dialog | `FrmCategoryEdit`, `FrmBookEdit`, `FrmEbookEdit`, `FrmCustomerEdit`, dan `FrmPrintPreview` menyediakan dialog khusus. |
+| Custom Dialog | `FrmCategoryEdit`, `FrmBookEdit`, `FrmEbookEdit`, `FrmCustomerEdit`, `FrmOperatorAccountEdit`, `FrmFirstRunAdmin`, dan `FrmPrintPreview` menyediakan dialog khusus. |
 | Variable | Model, variabel kerja, dan hasil query digunakan di form/service/repository. |
 | Konstanta | Konstanta aplikasi meliputi pajak 11% dan batas ukuran file 10.000.000 byte. |
 | Operator Aritmatika | Subtotal, PPN, dan total dihitung dari harga × kuantitas serta tarif pajak. |
@@ -183,6 +210,40 @@ Database SQL Server LocalDB dibuat dan diperbarui secara non-destruktif saat apl
 - Storage default: `%LOCALAPPDATA%\SmartBookHub`. Cover disimpan di `Images\Covers` dan file ebook di `Documents\Ebooks`; database menyimpan path relatif, bukan salinan file.
 - `SMARTBOOKHUB_STORAGE_ROOT` menerima path absolut untuk mengisolasi storage, terutama pada pengujian.
 - Instalasi, upgrade, dan uninstall tidak menghapus database maupun file storage pengguna. Kelola backup dan file pengguna secara terpisah.
+
+## Pemulihan Password Administrator
+
+`RecoveryTool` adalah utilitas konsol terpisah untuk memulihkan akses ketika akun Administrator
+lupa password. Utilitas ini **bukan** fitur harian untuk mereset password Operator; gunakan
+halaman Manajemen Pengguna di aplikasi untuk itu.
+
+Setelah solution di-build, executable berada di:
+
+- `RecoveryTool\bin\Release\SmartBookHub.RecoveryTool.exe`
+- `RecoveryTool\bin\Debug\SmartBookHub.RecoveryTool.exe`
+
+Jalankan dari jendela konsol (command prompt/PowerShell) pada komputer yang sama dengan instance
+LocalDB. Prasyarat: aplikasi SMARTBOOK HUB utama sudah ditutup, SQL Server LocalDB tersedia, dan
+akun Windows yang menjalankan memiliki akses ke database target.
+
+Alur dan pengamanannya:
+
+1. Utilitas menolak berjalan bila proses aplikasi utama masih aktif.
+2. Nama database target wajib diketik eksplisit dan divalidasi; tidak ada asumsi database default.
+3. Username Administrator diverifikasi terhadap database target; hanya akun ber-role
+   Administrator yang dapat dipulihkan.
+4. Perubahan hanya dijalankan setelah konfirmasi eksplisit pada ringkasan target.
+5. Sebelum password diubah, utilitas membuat backup (`BACKUP DATABASE ... WITH COPY_ONLY,
+   CHECKSUM`) lalu memverifikasinya (`RESTORE VERIFYONLY ... WITH CHECKSUM`). Backup disimpan di
+   `%LOCALAPPDATA%\SmartBookHub\Backups` bersama file metadata; reset dibatalkan bila backup
+   tidak tersedia atau tidak cocok dengan database target.
+6. Password baru mengikuti kebijakan password aplikasi, input disembunyikan, dan hasilnya
+   diverifikasi dengan PBKDF2. Password maupun hash tidak pernah ditampilkan atau dicatat.
+
+Utilitas tidak mengubah skema database, tidak membuat akun baru, dan tidak menyentuh akun
+Operator. Status pengembangannya: build Debug/Release serta pengujian unit dan alur pemulihan
+sudah lulus; pemulihan end-to-end pada database milik pengguna belum dijalankan dan tidak
+diklaim.
 
 ## Batasan
 

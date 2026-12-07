@@ -104,7 +104,7 @@ Partial Public Class FrmMain
         Me.btnNavRiwayat = CreateNavButton("btnNavRiwayat", "Riwayat Transaksi", "riwayat")
         Me.btnNavLaporan = CreateNavButton("btnNavLaporan", "Laporan", "laporan")
         Me.btnNavPengaturan = CreateNavButton("btnNavPengaturan", "Pengaturan", "pengaturan")
-        Me.btnNavUsers = CreateNavButton("btnNavUsers", "Manajemen Pengguna", "pengaturan")
+        Me.btnNavUsers = CreateNavButton("btnNavUsers", "Manajemen Pengguna", "pengguna")
         Me.pnlSidebar.SuspendLayout()
         Me.pnlBrand.SuspendLayout()
         Me.pnlTop.SuspendLayout()
