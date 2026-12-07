@@ -207,6 +207,7 @@ Partial Public Class CtlSettings
         Me.cardApp.Dock = DockStyle.Fill
         Me.cardApp.Margin = New Padding(0, 0, 0, 12)
         Me.cardApp.Name = "cardApp"
+        Me.cardApp.Padding = New Padding(0, 44, 0, 0)
         Me.cardApp.Size = New Size(900, 180)
         '
         ' lblCardAppTitle
@@ -353,6 +354,7 @@ Partial Public Class CtlSettings
         Me.cardStatus.Dock = DockStyle.Fill
         Me.cardStatus.Margin = New Padding(0, 0, 0, 12)
         Me.cardStatus.Name = "cardStatus"
+        Me.cardStatus.Padding = New Padding(0, 44, 0, 0)
         Me.cardStatus.Size = New Size(900, 170)
         '
         ' lblCardStatusTitle
@@ -491,6 +493,7 @@ Partial Public Class CtlSettings
         Me.cardDisplay.Dock = DockStyle.Fill
         Me.cardDisplay.Margin = New Padding(0)
         Me.cardDisplay.Name = "cardDisplay"
+        Me.cardDisplay.Padding = New Padding(0, 44, 0, 0)
         Me.cardDisplay.Size = New Size(900, 170)
         '
         ' lblCardDisplayTitle
@@ -640,7 +643,7 @@ Partial Public Class CtlSettings
         Me.lblDpiValue.Margin = New Padding(0, 4, 0, 4)
         Me.lblDpiValue.Name = "lblDpiValue"
         Me.lblDpiValue.Size = New Size(280, 17)
-        Me.lblDpiValue.Text = "AutoScale Font — terverifikasi pada 100% dan 125%"
+        Me.lblDpiValue.Text = "AutoScaleMode.Dpi pada .NET Framework 4.8"
         '
         ' CtlSettings
         '
