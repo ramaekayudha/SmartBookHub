@@ -218,7 +218,9 @@ Public Class CtlTransactions
         _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 28.0F))
         _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 28.0F))
         _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 36.0F))
-        _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 72.0F))
+        ' Baris hint menyerap sisa tinggi sehingga tombol Bayar tetap setinggi 46px
+        ' dan tidak pernah melebar menjadi blok besar pada jendela tinggi.
+        _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
         _summaryLayout.RowStyles.Add(New RowStyle(SizeType.Absolute, 46.0F))
         Me.lblSummaryTitle.Dock = DockStyle.Fill
         Me.lblSummaryTitle.AutoSize = False
@@ -237,7 +239,7 @@ Public Class CtlTransactions
         ConfigureSummaryValue(Me.lblTotalCaption, Me.lblTotalValue)
         Me.lblSummaryHint.Dock = DockStyle.Fill
         Me.lblSummaryHint.AutoSize = False
-        Me.lblSummaryHint.TextAlign = ContentAlignment.MiddleLeft
+        Me.lblSummaryHint.TextAlign = ContentAlignment.TopLeft
         Me.lblSummaryHint.Padding = New Padding(0, 4, 0, 4)
         Me.btnCheckout.Dock = DockStyle.Fill
         Me.btnCheckout.Margin = New Padding(0, 4, 0, 0)
@@ -398,7 +400,9 @@ Public Class CtlTransactions
 
         Dim availableWidth As Integer = Math.Max(0, _bodyHost.ClientSize.Width)
         Dim availableHeight As Integer = Math.Max(0, _bodyHost.ClientSize.Height)
-        Dim compact As Boolean = availableWidth < 980
+        ' 860 menjaga tata letak berdampingan pada jendela default 1200x760 sehingga
+        ' tombol Bayar tidak berada di bawah lipatan; jendela minimum tetap menumpuk.
+        Dim compact As Boolean = availableWidth < 860
         Dim contentWidth As Integer = Math.Max(availableWidth, If(compact, 600, 0))
         Dim contentHeight As Integer = If(compact, Math.Max(920, availableHeight), availableHeight)
 

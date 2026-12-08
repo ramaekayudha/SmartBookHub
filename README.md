@@ -19,21 +19,25 @@ SMARTBOOK HUB adalah aplikasi e-business desktop untuk mengelola toko buku dan e
 |---|---|
 | ![Login](assets/screenshots/login.png) | ![Dashboard](assets/screenshots/dashboard.png) |
 
-| Buku | Ebook |
+| Kategori | Buku |
 |---|---|
-| ![Buku](assets/screenshots/buku.png) | ![Ebook](assets/screenshots/ebook.png) |
+| ![Kategori](assets/screenshots/kategori.png) | ![Buku](assets/screenshots/buku.png) |
 
-| Pelanggan | Transaksi |
+| Ebook | Pelanggan |
 |---|---|
-| ![Pelanggan](assets/screenshots/pelanggan.png) | ![Transaksi](assets/screenshots/transaksi.png) |
+| ![Ebook](assets/screenshots/ebook.png) | ![Pelanggan](assets/screenshots/pelanggan.png) |
 
-| Riwayat | Laporan |
+| Transaksi | Riwayat Transaksi |
 |---|---|
-| ![Riwayat](assets/screenshots/riwayat.png) | ![Laporan](assets/screenshots/laporan.png) |
+| ![Transaksi](assets/screenshots/transaksi.png) | ![Riwayat](assets/screenshots/riwayat.png) |
 
-| Print Preview | Pengaturan |
+| Laporan | Print Preview |
 |---|---|
-| ![Print Preview](assets/screenshots/print-preview.png) | ![Pengaturan](assets/screenshots/pengaturan.png) |
+| ![Laporan](assets/screenshots/laporan.png) | ![Print Preview](assets/screenshots/print-preview.png) |
+
+| Manajemen Pengguna | Pengaturan |
+|---|---|
+| ![Manajemen Pengguna](assets/screenshots/manajemen-pengguna.png) | ![Pengaturan](assets/screenshots/pengaturan.png) |
 
 ## Tujuan
 
